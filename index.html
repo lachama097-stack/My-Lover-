@@ -11,15 +11,38 @@
     :root { --px-panel:#ffeaf2; --px-card:#fff7fa; --px-bar:#ff9ec4; --px-border:#8f3d63; --px-accent:#ff5c9d; --px-highlight:#ffffff; --px-ink:#4d1b33; --px-screen:#140710; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    body { margin:0; min-height:100vh; font-family:"VT323",monospace; font-size:1.2rem; color:var(--px-ink); background-color:#f9c5de; background-image:linear-gradient(180deg,rgba(255,235,245,.55) 0%,rgba(255,196,225,.35) 58%,rgba(247,163,204,.65) 100%),url("1000037838.jpg"); background-size:cover,cover; background-position:center,center bottom; background-attachment:fixed,fixed; background-repeat:no-repeat,no-repeat; padding:18px 12px 64px; overflow-x:hidden; image-rendering:pixelated; }
+    body {
+      margin:0; min-height:100vh; font-family:"VT323",monospace; font-size:1.2rem; color:var(--px-ink);
+      background-color:#f8c4dd;
+      background-image:
+        radial-gradient(circle at 14% 16%, rgba(255,255,255,.85) 0 18px, transparent 19px),
+        radial-gradient(circle at 20% 18%, rgba(255,255,255,.78) 0 24px, transparent 25px),
+        radial-gradient(circle at 82% 14%, rgba(255,255,255,.8) 0 22px, transparent 23px),
+        repeating-linear-gradient(90deg, rgba(244,143,193,.24) 0 24px, rgba(255,214,234,.22) 24px 48px),
+        linear-gradient(180deg, rgba(255,233,244,.72) 0%, rgba(255,194,224,.56) 54%, rgba(244,145,194,.78) 100%),
+        url("1000037839.jpg"),
+        url("1000037838.jpg");
+      background-size:auto, auto, auto, 48px 28px, cover, 420px auto, cover;
+      background-position:0 0, 0 0, 0 0, 0 100%, center, right top, center bottom;
+      background-attachment:fixed;
+      background-repeat:repeat-x, repeat-x, repeat-x, repeat-x, no-repeat, no-repeat, no-repeat;
+      padding:18px 12px 64px; overflow-x:hidden; image-rendering:pixelated;
+    }
+    body::after {
+      content:""; position:fixed; left:0; right:0; bottom:0; height:84px; pointer-events:none; z-index:-1;
+      background:
+        repeating-linear-gradient(90deg, rgba(235,126,181,.55) 0 18px, rgba(247,168,208,.55) 18px 36px),
+        linear-gradient(180deg, rgba(255,220,238,.4), rgba(227,108,169,.65));
+      border-top:4px solid rgba(143,61,99,.35);
+    }
     .pixel-font { font-family:"Press Start 2P",monospace; }
     .silk-font { font-family:"Silkscreen",monospace; }
     .cjk-tag { font-family:"Noto Sans SC",sans-serif; background:#fff2f8; color:#b82967; border:2px solid var(--px-border); padding:4px 8px; font-size:.9rem; font-weight:700; }
     .px-box { background:var(--px-panel); border:4px solid var(--px-border); box-shadow:inset 4px 4px 0 var(--px-highlight),inset -4px -4px 0 #f3a6c8,6px 6px 0 rgba(143,61,99,.45); }
     .px-sticker { display:inline-flex; align-items:center; justify-content:center; image-rendering:pixelated; filter:drop-shadow(2px 2px 0 rgba(143,61,99,.35)); }
-    .welcome-overlay { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; padding:20px; background:linear-gradient(180deg,rgba(255,235,245,.88),rgba(247,178,215,.92)),url("1000037839.jpg") center/cover no-repeat; transition:opacity .3s ease,visibility .3s ease; }
+    .welcome-overlay { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; padding:20px; background:linear-gradient(180deg,rgba(255,233,244,.84),rgba(246,169,210,.88)),url("1000037839.jpg") center/cover no-repeat,url("1000037838.jpg") center/cover no-repeat; transition:opacity .3s ease,visibility .3s ease; }
     .welcome-overlay.hidden { opacity:0; visibility:hidden; pointer-events:none; }
-    .welcome-card { width:min(640px,100%); padding:32px 22px; text-align:center; display:grid; gap:18px; justify-items:center; background:rgba(255,242,248,.94); border-color:#ff69a8; box-shadow:inset 0 0 0 3px #ffd6e8,inset -4px -4px 0 #f3a6c8,8px 8px 0 rgba(143,61,99,.45); }
+    .welcome-card { width:min(640px,100%); padding:32px 22px; text-align:center; display:grid; gap:18px; justify-items:center; background:rgba(255,244,249,.93); border-color:#ff69a8; box-shadow:inset 0 0 0 3px #ffd6e8,inset -4px -4px 0 #f3a6c8,8px 8px 0 rgba(143,61,99,.45); }
     .welcome-title { margin:0; font-size:clamp(1.8rem,8vw,3.2rem); color:#d62872; text-shadow:4px 4px 0 #fff,7px 7px 0 rgba(143,61,99,.35); }
     .welcome-confirm { display:none; gap:12px; justify-items:center; width:100%; padding:14px; background:#fff7fa; border:3px dashed var(--px-border); }
     .welcome-confirm.open { display:grid; }
@@ -265,7 +288,6 @@
           </div>
         </div>
         <div class="chat-panel" id="sec-mensajes">
-          <div class="bubble">Todo comenzó con un Hola en una app random, pero espero que ese Hola pueda decirlo cara a cara contigo</div>
           <div class="bubble">
             <strong class="bubble-label pixel-font">☆Loquita Quiere decir:</strong>
             <div class="gifts">
@@ -310,7 +332,7 @@
     </div>
     <div class="finale-msg" id="finale-msg">Feliz Navidad, amor: que esta noche te abrace bonito y me guarde un chocolate tuyo. 🎄💗</div>
   </section>
-  <footer class="credits px-box pixel-font">Créditos: Sami. Hecho con mucha paciencia</footer>
+  <footer class="credits px-box pixel-font">Créditos: Para la loca enamorada de Samii. Hecho con mucha paciencia y errores 🌸</footer>
   <script>
     const FECHA_INICIO="2026-10-24",HORA_INICIO="00:00:00";
     const fotos=[
@@ -319,18 +341,18 @@
       {src:"IMG_20261129_203616.jpg",pixel:false,caption:false,deco:true,ribbon:"✦ 🎨 SKETCH EDITION 🎨 ✦"}
     ];
     const tracks=[
-      {src:"Chayanne - Bailando Bachata (Letra).mp3",title:"Bailando Bachata 🍷🎶",artist:"Chayanne",note:"Bachata de domingo para dedicarte 🍷"},
-      {src:"Tainy, Anuel AA, Ozuna - Adicto (Official Video).mp3",title:"Adicto 🎧💗",artist:"Tainy, Anuel AA, Ozuna",note:"Sé que es tu canción favorita, espero que te guste"},
-      {src:"Romeo Santos - Sobredosis (Letra Lyrics) ft. Ozuna.mp3",title:"Sobredosis ✨🎶",artist:"Romeo Santos ft. Ozuna",note:"La primera canción que te cante en un audio"}
+      {src:"Chayanne - Bailando Bachata (Letra).mp3",title:"Bailando Bachata 🍷🎶",artist:"Chayanne",note:"Bachata que me dedicaste 🍷"},
+      {src:"Tainy, Anuel AA, Ozuna - Adicto (Official Video).mp3",title:"Adicto 🎧💗",artist:"Tainy, Anuel AA, Ozuna",note:"Sé que es tu canción favorita, espero que te guste escucharlo 😙💗"},
+      {src:"Romeo Santos - Sobredosis (Letra Lyrics) ft. Ozuna.mp3",title:"Sobredosis ✨🎶",artist:"Romeo Santos ft. Ozuna",note:"La primera canción que te cante 🫪🎧"}
     ];
     const cierres=[
       "Feliz Navidad, amor: que esta noche te abrace bonito y me guarde un chocolate tuyo. 🎄💗",
-      "Feliz Año Nuevo: otro ciclo más queriéndote, y que el que viene nos encuentre de frente. 🥂✨",
-      "¡Felicidades otra vez por graduarte! Ya te lo dije mil veces, pero me sigue dando orgullo presumirte. 🎓🌟"
+      "Feliz Año Nuevo 2027: espero que llegue el momento de decirnos Feliz Año Nuevo 2030, pinky promise de los 4 años. 🌸💗",
+      "¡Felicidades otra vez por graduarte! Ya te lo dije mil veces, pero realmente me alegra que hayas cumplido tus metas. 🎓🌟"
     ];
     const brindisExtra=[
-      "Salud por los tres: Navidad, Año Nuevo y tu título, Enmanuel. 🍷🐾",
-      "Spoiler del próximo año: sigo eligiendo tu nombre en cada deseo. 💫💗"
+      "Brindo por lo bonito que ya somos y por cada abrazo que todavía nos falta, Enmanuel. 🍷💗",
+      "Pinky promise sellada: del 2026 al 2030 y los que sigan. 🐾✨"
     ];
     const msnEstados=[
       "escuchando bachata con mi novio 🍷",
