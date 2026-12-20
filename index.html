@@ -12,6 +12,33 @@ push -u origin main
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Para ti ❤️</title>
   <style>
+        .emoji-fall {
+      position: fixed;
+      top: -10vh;
+      font-size: 1.5rem;
+      user-select: none;
+      pointer-events: none;
+      z-index: 9999;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(115vh) rotate(360deg);
+        opacity: 0.2;
+      }
+    }
+        const emojis = ["★", "⁠✿", "⁠✧", "☆", "♪"];
+    function crearEmoji() {
+      const el = document.createElement("div");
+      el.className = "emoji-fall";
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (Math.random() * 1.2 + 1) + "rem";
+      el.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 7000);
+    }
+    setInterval(crearEmoji, 450);
     :root {
       --bg-1: #2b1024;
       --bg-2: #5c1d3d;
@@ -81,8 +108,8 @@ push -u origin main
     <section class="card">
       <h2>Carta para ti</h2>
       <p>
-        Amor, hice este espacio solo para ti. Gracias por cada risa, cada llamada
-        y por hacer mis días más bonitos. Aquí tienes unos regalitos virtuales:
+        Amol, no sirvo para esto y esta quedando culero, pero apesar 
+        de todo espero que te guste (más te vale que te guste 😽🔪)
       </p>
     </section>
 
@@ -99,7 +126,7 @@ push -u origin main
       <h2> Love You 🎵</h2>
       <p>Pega aquí un enlace directo a un <code>.mp3</code> o cambia este bloque por el código de insertar de Spotify/YouTube:</p>
       <audio controls style="width:100%">
-        <source src="y2mate.com - Ed Sheeran  Perfect Lyrics.mp3" type="audio/mpeg" />
+        <source src="Chayanne - Bailando Bachata (Letra).mp3" type="audio/mpeg" />
       </audio>
     </section>
   </div>
