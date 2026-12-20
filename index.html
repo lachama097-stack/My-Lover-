@@ -29,10 +29,50 @@
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255,255,255,0.18);
       border-radius: 20px;
-      padding: 20px;
+      padding: 22px;
     }
-    h1, h2 { margin: 0 0 10px; }
-    .contador { font-size: 2rem; font-weight: 800; color: #ffd1e0; }
+    h1, h2 { margin: 0 0 12px; }
+    .counter-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+      padding: 8px 0;
+    }
+    .dias-grande {
+      font-size: clamp(2.8rem, 11vw, 4.4rem);
+      font-weight: 900;
+      line-height: 1;
+      color: #ffd1e0;
+      letter-spacing: -0.02em;
+    }
+    .hora-circulo {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      background: rgba(255, 122, 162, 0.22);
+      border: 2px solid rgba(255, 209, 224, 0.85);
+      box-shadow: 0 0 24px rgba(255, 122, 162, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .hora-circulo .tiempo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+    .hora-circulo .etiqueta {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ffd1e0;
+      opacity: 0.9;
+    }
     .gifts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     .gift {
       background: rgba(0,0,0,0.28);
@@ -45,23 +85,28 @@
       font-size: 1rem;
     }
     .gift.opened { border-style: solid; background: rgba(255, 122, 162, 0.28); }
-    button.theme-btn {
+    .upload-btn {
+      display: inline-block;
       background: var(--accent);
       color: #220814;
-      border: 0;
       border-radius: 999px;
-      padding: 8px 14px;
+      padding: 9px 16px;
       font-weight: 700;
       cursor: pointer;
-      margin-right: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
     }
     .photo-box {
       width: 100%;
-      max-height: 420px;
+      height: 240px;
       object-fit: cover;
       border-radius: 16px;
       display: block;
+      border: 1px solid rgba(255,255,255,0.2);
     }
     .emoji-fall {
       position: fixed;
@@ -83,22 +128,22 @@
 <body>
   <div class="wrap">
     <section class="card">
-      <h1>Nuestro rincón ❤️</h1>
-      <p>Cambia el fondo:</p>
-      <button class="theme-btn" onclick="setTheme('#2b1024','#5c1d3d')">Vino & Rosa</button>
-      <button class="theme-btn" onclick="setTheme('#101935','#284b63')">Noche Azul</button>
-      <button class="theme-btn" onclick="setTheme('#1f1a17','#593e2e')">Carta Antigua</button>
-    </section>
-
-    <section class="card">
-      <h2>Hora actual</h2>
-      <div class="contador" id="reloj">--:--:--</div>
+      <h2>Love You 🍷🎶</h2>
+      <audio id="bg-audio" controls loop preload="metadata" style="width:100%">
+        <source src="Chayanne - Bailando Bachata (Letra).mp3" type="audio/mpeg" />
+      </audio>
     </section>
 
     <section class="card">
       <h2>Days together</h2>
-      <div class="contador" id="dias">Calculando...</div>
-      <small>Fecha y hora configuradas en <code>FECHA_INICIO</code> y <code>HORA_INICIO</code>.</small>
+      <div class="counter-box">
+        <div class="dias-grande" id="dias">0 días</div>
+        <div class="hora-circulo" aria-label="Tiempo transcurrido en horas, minutos y segundos">
+          <span class="tiempo" id="hora-juntos">00:00:00</span>
+          <span class="etiqueta">en curso</span>
+        </div>
+        <small>Fecha y hora configuradas en <code>FECHA_INICIO</code> y <code>HORA_INICIO</code>.</small>
+      </div>
     </section>
 
     <section class="card">
@@ -111,35 +156,27 @@
     </section>
 
     <section class="card">
-      <h2>Loquita Quiere Decir:</h2>
+      <h2>Regalitos 🎁</h2>
       <div class="gifts">
-        <button class="gift" onclick="abrirRegalo(this, 'Enmanuel Alejandro Diaz Quero, Amorcito papi chulo, te amo muchísimo ❤️')">💗🐾 Abre Abre</button>
-        <button class="gift" onclick="abrirRegalo(this, 'Te amo, bombón')">💗🐾 Abre Abre</button>
-        <button class="gift" onclick="abrirRegalo(this, 'Cumplir si o si lo de 4 años')">💗🐾 Abre Abre</button>
+        <button class="gift" onclick="abrirRegalo(this, 'Enmanuel Alejandro Diaz Quero, Amorcito papi chulo, te amo muchísimo ❤️')">🎁 Regalito 1</button>
+        <button class="gift" onclick="abrirRegalo(this, 'Te amo, bombón')">🎁 Regalito 2</button>
+        <button class="gift" onclick="abrirRegalo(this, 'Cumplir si o si lo de 4 años')">🎁 Regalito 3</button>
       </div>
     </section>
 
     <section class="card">
-      <h2>Meow meow</h2>
-      <img src="Rin.jpg" alt="Nuestra foto" class="photo-box" />
-    </section>
-
-    <section class="card">
-      <h2>Como La Copa y El Vino🍷</h2>
-      <audio id="bg-audio" controls loop preload="metadata" style="width:100%">
-        <source src="Chayanne - Bailando Bachata (Letra).mp3" type="audio/mpeg" />
-      </audio>
+      <h2>Nuestras fotitos 📸</h2>
+      <label class="upload-btn" for="subir-fotos">+ Agregar fotitos</label>
+      <input id="subir-fotos" type="file" accept="image/*" multiple hidden />
+      <div class="gallery" id="galeria">
+        <img src="Rin.jpg" alt="Nuestra foto" class="photo-box" />
+      </div>
     </section>
   </div>
 
   <script>
     const FECHA_INICIO = "2026-10-24";
     const HORA_INICIO = "00:00:00";
-
-    function actualizarReloj() {
-      const ahora = new Date();
-      document.getElementById("reloj").textContent = ahora.toLocaleTimeString("es-MX");
-    }
 
     function actualizarContador() {
       const inicio = new Date(`${FECHA_INICIO}T${HORA_INICIO}`);
@@ -153,22 +190,33 @@
       const segundos = totalSegundos % 60;
 
       const pad = (n) => String(n).padStart(2, "0");
-      document.getElementById("dias").textContent =
-        `${dias} días, ${pad(horas)}:${pad(minutos)}:${pad(segundos)}`;
+      document.getElementById("dias").textContent = `${dias} días`;
+      document.getElementById("hora-juntos").textContent =
+        `${pad(horas)}:${pad(minutos)}:${pad(segundos)}`;
     }
+
     function abrirRegalo(el, mensaje) {
       el.classList.add("opened");
       el.textContent = mensaje;
     }
-    function setTheme(c1, c2) {
-      document.documentElement.style.setProperty("--bg-1", c1);
-      document.documentElement.style.setProperty("--bg-2", c2);
-    }
 
-    actualizarReloj();
-    setInterval(actualizarReloj, 1000);
     actualizarContador();
     setInterval(actualizarContador, 1000);
+
+    const inputFotos = document.getElementById("subir-fotos");
+    const galeria = document.getElementById("galeria");
+    if (inputFotos && galeria) {
+      inputFotos.addEventListener("change", (e) => {
+        for (const file of e.target.files) {
+          const url = URL.createObjectURL(file);
+          const img = document.createElement("img");
+          img.src = url;
+          img.alt = file.name;
+          img.className = "photo-box";
+          galeria.appendChild(img);
+        }
+      });
+    }
 
     const audio = document.getElementById("bg-audio");
     if (audio) {
