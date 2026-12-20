@@ -77,7 +77,7 @@
     .friend-list { display:grid; gap:8px; }
     .tab-btn { cursor:pointer; width:100%; text-align:left; padding:9px 10px; border:3px solid var(--px-border); background:#fff0f6; color:var(--px-ink); font-size:.58rem; box-shadow:3px 3px 0 var(--px-border); }
     .tab-btn.active { background:var(--px-accent); color:#fff; }
-    .main { padding:14px; display:grid; gap:14px; }
+    .main { padding:14px; display:grid; gap:16px; }
     .screen { position:relative; background:var(--px-screen); border:4px solid var(--px-border); outline:4px dashed #ffb8d9; outline-offset:-9px; min-height:310px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:20px 16px; text-align:center; box-shadow:inset 0 0 0 3px #ff69a8,6px 6px 0 rgba(143,61,99,.35); }
     .screen.deco-frame { background:radial-gradient(circle at top left,rgba(255,158,199,.22),transparent 42%),radial-gradient(circle at bottom right,rgba(231,198,255,.22),transparent 45%),var(--px-screen); border-color:#ff69a8; }
     .frame-ribbon { display:inline-flex; align-items:center; gap:8px; padding:4px 10px; background:#ffeaf2; color:#b82967; border:2px solid var(--px-border); font-size:.58rem; box-shadow:2px 2px 0 #ff9ec4; }
@@ -87,16 +87,17 @@
     .screen-caption.visible { display:flex; }
     .caption-main { color:#ffd6e8; font-size:1.35rem; }
     .caption-lord { color:#ff9ec4; font-family:"Silkscreen",monospace; font-size:.9rem; font-weight:700; }
-    .chat-panel { display:grid; gap:12px; }
+    .split-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    .chat-panel { display:grid; gap:14px; }
     .bubble,.wish-bubble,.reminder-win,.rating-card,.piston-box,.poke-box,.secret-meow { border:3px solid var(--px-border); box-shadow:3px 3px 0 rgba(143,61,99,.25); padding:12px; line-height:1.35; font-size:1.25rem; }
     .bubble { background:#ffe6f0; }
-    .wish-bubble { background:linear-gradient(135deg,#ffd8ea,#f5e2ff); text-align:center; color:#7a1d4b; }
-    .piston-box { background:linear-gradient(180deg,#fff2f8,#ffd6e8); text-align:center; display:grid; gap:6px; justify-items:center; }
+    .wish-bubble { background:linear-gradient(135deg,#ffd8ea,#f5e2ff); text-align:center; color:#7a1d4b; display:grid; align-content:center; }
+    .piston-box { background:linear-gradient(180deg,#fff2f8,#ffd6e8); text-align:center; display:grid; gap:6px; justify-items:center; align-content:center; }
     .piston-note { font-family:"Silkscreen",monospace; font-size:.82rem; color:#c92a6d; }
     .poke-box { background:linear-gradient(135deg,#fff0f6,#ffe0ee); display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; text-align:center; }
     .poke-sticker { width:46px; height:46px; object-fit:contain; image-rendering:pixelated; border:2px solid var(--px-border); background:#fff; padding:3px; }
     .poke-wing { width:48px; height:48px; object-fit:contain; image-rendering:pixelated; border-radius:8px; border:2px solid var(--px-border); background:#140710; }
-    .hotwheels-note { padding:9px 12px; background:#fff2f8; border:2px dashed var(--px-border); color:#6b1d42; font-size:1.15rem; text-align:center; }
+    .hotwheels-note { padding:10px 12px; background:#fff2f8; border:2px dashed var(--px-border); color:#6b1d42; font-size:1.15rem; text-align:center; }
     .rating-card { background:#fff0f6; display:grid; gap:10px; }
     .rating-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; background:#ffe2ee; border:2px solid var(--px-border); }
     .rating-label { font-family:"Silkscreen",monospace; font-size:.82rem; color:#d64582; }
@@ -186,7 +187,7 @@
             <div class="np-song"><strong id="np-title">Bailando Bachata 🍷🎶</strong><br /><small id="np-artist">Chayanne</small></div>
             <div class="cd-disc" id="cd-disc"></div>
           </div>
-          <div class="np-note" id="np-note">Se que es tu canción favorita, espero que te guste</div>
+          <div class="np-note" id="np-note">Bachata de domingo para dedicarte 🍷</div>
           <div class="np-progress"><div class="np-progress-fill" id="np-progress-fill"></div></div>
           <div class="np-controls">
             <button type="button" class="np-btn pixel-font" onclick="prevTrack()">◀◀</button>
@@ -210,6 +211,7 @@
           <button type="button" class="tab-btn pixel-font" onclick="irFoto(1)">💗 Waguri &amp; Rintaro</button>
           <button type="button" class="tab-btn pixel-font" onclick="irFoto(2)">🎨 Dibujo</button>
         </div>
+        <div class="wish-bubble"><strong class="bubble-label pixel-font">✦ Deseo pendiente ✦</strong>Algún día vamos a cantar sobredosis juntos cara a cara</div>
         <div class="reminder-win">
           <div class="reminder-bar pixel-font"><span>Reminder:</span><span>□ — ✕</span></div>
           <div class="reminder-body">
@@ -236,7 +238,7 @@
             <button type="button" class="mini-px-btn pixel-font" onclick="cambiarFoto(1)">NEXT ▶▶</button>
           </div>
         </div>
-        <div class="chat-panel" id="sec-mensajes">
+        <div class="split-row">
           <div class="piston-box">
             <span class="px-sticker" id="px-piston-cup"></span>
             <div class="piston-note">Eres mi Copa Pistón</div>
@@ -246,9 +248,10 @@
             <div><strong>Te atrapé con mi Love Ball, ahora eres mi Pokémon favorito</strong></div>
             <img src="1000037834.gif" alt="Ala pixel" class="poke-wing" onerror="this.style.display='none'" />
           </div>
-          <div class="wish-bubble"><strong class="bubble-label pixel-font">✦ Deseo pendiente ✦</strong>Algún día vamos a cantar sobredosis juntos cara a cara</div>
+        </div>
+        <div class="hotwheels-note">espérame, algún día te regalaré tu hot wheels y no serás espectador amor</div>
+        <div class="chat-panel" id="sec-mensajes">
           <div class="bubble">Todo comenzó con un Hola en una app random, pero espero que ese Hola pueda decirlo cara a cara contigo</div>
-          <div class="hotwheels-note">espérame, algún día te regalaré tu hot wheels y no serás espectador amor</div>
           <div class="bubble"><strong class="bubble-label pixel-font">Postdata to my lover</strong>Amor, sé que no sirvo para esto y me está quedando culero está monda, pero apesar de todo espero que te guste porque lo hice con toda la paciencia que tengo 😽🔪</div>
           <div class="bubble">
             <strong class="bubble-label pixel-font">☆Loquita Quiere decir:</strong>
@@ -293,9 +296,9 @@
       {src:"IMG_20261129_203616.jpg",pixel:false,caption:false,deco:true,ribbon:"✦ 🎨 SKETCH EDITION 🎨 ✦"}
     ];
     const tracks=[
-      {src:"Chayanne - Bailando Bachata (Letra).mp3",title:"Bailando Bachata 🍷🎶",artist:"Chayanne",note:"Se que es tu canción favorita, espero que te guste"},
-      {src:"Tainy, Anuel AA, Ozuna - Adicto (Official Video).mp3",title:"Adicto 🎧💗",artist:"Tainy, Anuel AA, Ozuna",note:"La primera canción que te cante en un audio"},
-      {src:"Romeo Santos - Sobredosis (Letra Lyrics) ft. Ozuna.mp3",title:"Sobredosis ✨🎶",artist:"Romeo Santos ft. Ozuna",note:"El deseo pendiente para cantar juntos cara a cara"}
+      {src:"Chayanne - Bailando Bachata (Letra).mp3",title:"Bailando Bachata 🍷🎶",artist:"Chayanne",note:"Bachata de domingo para dedicarte 🍷"},
+      {src:"Tainy, Anuel AA, Ozuna - Adicto (Official Video).mp3",title:"Adicto 🎧💗",artist:"Tainy, Anuel AA, Ozuna",note:"Sé que es tu canción favorita, espero que te guste"},
+      {src:"Romeo Santos - Sobredosis (Letra Lyrics) ft. Ozuna.mp3",title:"Sobredosis ✨🎶",artist:"Romeo Santos ft. Ozuna",note:"La primera canción que te cante en un audio"}
     ];
     const msnEstados=[
       "escuchando bachata con mi novio 🍷",
