@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -56,6 +57,13 @@
       margin-right: 8px;
       margin-bottom: 6px;
     }
+    .photo-box {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+    }
     .emoji-fall {
       position: fixed;
       top: -10vh;
@@ -71,20 +79,12 @@
         opacity: 0.2;
       }
     }
-    
   </style>
 </head>
 <body>
-  <section class="card">
-      <h2>Love You 🎵</h2>
-      <audio controls preload="metadata" style="width:100%">
-        <source src="Chayanne - Bailando Bachata (Letra).mp3" type="audio/mpeg" />
-      </audio>
-    </section>
-</div>
   <div class="wrap">
     <section class="card">
-     <h1>Nuestro rincón ❤️</h1>
+      <h1>Nuestro rincón ❤️</h1>
       <p>Cambia el fondo:</p>
       <button class="theme-btn" onclick="setTheme('#2b1024','#5c1d3d')">Vino & Rosa</button>
       <button class="theme-btn" onclick="setTheme('#101935','#284b63')">Noche Azul</button>
@@ -94,16 +94,16 @@
     <section class="card">
       <h2>Days together</h2>
       <div class="contador" id="dias">Calculando...</div>
-      <small>Fecha de inicio configurada en <code>FECHA_INICIO</code>.</small>
+      <small>Fecha y hora configuradas en <code>FECHA_INICIO</code> y <code>HORA_INICIO</code>.</small>
     </section>
 
     <section class="card">
       <h2>Postdata to my lover</h2>
       <p>
-        Amor, se que no sirvo para esto y me está quedando culero está monda, 
+        Amor, se que no sirvo para esto y me está quedando culero está monda,
         pero apesar de todo espero que te guste porque lo hice
         con toda la paciencia que tengo 😽🔪
-      </p> 
+      </p>
     </section>
 
     <section class="card">
@@ -115,13 +115,37 @@
       </div>
     </section>
 
+    <section class="card">
+      <h2>Meow meow</h2>
+      <img src="Rin.jpg" alt="Nuestra foto" class="photo-box" />
+    </section>
+
+    <section class="card">
+      <h2>Love You 🎵</h2>
+      <audio id="bg-audio" controls loop preload="metadata" style="width:100%">
+        <source src="Chayanne - Bailando Bachata (Letra).mp3" type="audio/mpeg" />
+      </audio>
+    </section>
+  </div>
+
   <script>
     const FECHA_INICIO = "2026-10-24";
+    const HORA_INICIO = "00:00:00";
+
     function actualizarContador() {
-      const inicio = new Date(FECHA_INICIO + "T00:00:00");
+      const inicio = new Date(`${FECHA_INICIO}T${HORA_INICIO}`);
       const ahora = new Date();
-      const diff = Math.max(0, Math.floor((ahora - inicio) / (1000 * 60 * 60 * 24)));
-      document.getElementById("dias").textContent = diff + " días";
+      const diffMs = Math.max(0, ahora - inicio);
+
+      const totalSegundos = Math.floor(diffMs / 1000);
+      const dias = Math.floor(totalSegundos / 86400);
+      const horas = Math.floor((totalSegundos % 86400) / 3600);
+      const minutos = Math.floor((totalSegundos % 3600) / 60);
+      const segundos = totalSegundos % 60;
+
+      const pad = (n) => String(n).padStart(2, "0");
+      document.getElementById("dias").textContent =
+        `${dias} días, ${pad(horas)}:${pad(minutos)}:${pad(segundos)}`;
     }
     function abrirRegalo(el, mensaje) {
       el.classList.add("opened");
@@ -132,6 +156,18 @@
       document.documentElement.style.setProperty("--bg-2", c2);
     }
     actualizarContador();
+    setInterval(actualizarContador, 1000);
+
+    const audio = document.getElementById("bg-audio");
+    if (audio) {
+      audio.play().catch(() => {
+        const startOnInteract = () => {
+          audio.play().catch(() => {});
+          document.removeEventListener("pointerdown", startOnInteract);
+        };
+        document.addEventListener("pointerdown", startOnInteract, { once: true });
+      });
+    }
 
     const emojis = ["★", "❄", "❖", "☆", "♪"];
     function crearEmoji() {
