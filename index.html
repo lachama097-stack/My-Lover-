@@ -6,7 +6,7 @@
   <title>Para Mí Dulce Amor ❤️</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
   <style>
     :root {
       --px-panel: #ffeaf2;
@@ -66,291 +66,145 @@
       0% { transform: translate3d(-2%, -1%, 0) scale(1); }
       100% { transform: translate3d(2%, 2%, 0) scale(1.06); }
     }
-    .pixel-font {
-      font-family: "Press Start 2P", "Courier New", monospace;
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 240, 247, 0.96), rgba(244, 166, 206, 0.97));
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .welcome-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .welcome-card { width: min(640px, 100%); padding: 32px 22px; text-align: center; display: grid; gap: 20px; justify-items: center; }
+    .welcome-hearts { display: flex; gap: 10px; font-size: 1.5rem; color: #ff4f97; text-shadow: 2px 2px 0 #ffffff; }
+    .welcome-title {
+      margin: 0;
+      font-size: clamp(1.8rem, 8vw, 3.3rem);
+      line-height: 1.35;
+      color: #d62872;
+      text-shadow: 4px 4px 0 #ffffff, 7px 7px 0 rgba(143, 61, 99, 0.35);
+      animation: pixelFloat 2.2s steps(4) infinite;
+    }
+    @keyframes pixelFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .welcome-sub { margin: 0; font-family: "Silkscreen", monospace; font-size: clamp(0.8rem, 2.8vw, 1rem); color: #7a234b; }
+    .ready-btn {
+      cursor: pointer;
+      border: 4px solid var(--px-border);
+      background: #ff69a8;
+      color: #ffffff;
+      padding: 16px 34px;
+      font-size: clamp(1rem, 3.5vw, 1.35rem);
+      letter-spacing: 0.12em;
+      text-shadow: 3px 3px 0 #8f3d63;
+      box-shadow: inset 4px 4px 0 #ffd6e8, inset -4px -4px 0 #c92a6d, 0 7px 0 var(--px-border);
+    }
+    .ready-btn:active { transform: translateY(5px); box-shadow: inset 3px 3px 0 #ffd6e8, 0 2px 0 var(--px-border); }
+    .pixel-font { font-family: "Press Start 2P", "Courier New", monospace; }
+    .silk-font { font-family: "Silkscreen", "Courier New", monospace; }
+    .cjk-tag {
+      font-family: "Noto Sans SC", "Silkscreen", sans-serif;
+      background: #fff2f8;
+      color: #b82967;
+      border: 2px solid var(--px-border);
+      padding: 4px 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-shadow: none;
     }
     .px-box {
       background: var(--px-panel);
       border: 4px solid var(--px-border);
-      box-shadow:
-        inset 4px 4px 0 var(--px-highlight),
-        inset -4px -4px 0 #f3a6c8,
-        6px 6px 0 rgba(143, 61, 99, 0.45);
+      box-shadow: inset 4px 4px 0 var(--px-highlight), inset -4px -4px 0 #f3a6c8, 6px 6px 0 rgba(143, 61, 99, 0.45);
     }
-    .hero-top {
-      max-width: 860px;
-      margin: 0 auto 14px;
-      padding: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .hero-title {
-      margin: 0;
-      font-size: clamp(0.9rem, 3vw, 1.35rem);
-      line-height: 1.5;
-      color: #c92a6d;
-      text-shadow: 3px 3px 0 #ffd3e6;
-    }
-    .pixel-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .hero-top { max-width: 900px; margin: 0 auto 14px; padding: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .hero-title { margin: 0; font-size: clamp(0.88rem, 3vw, 1.32rem); line-height: 1.5; color: #c92a6d; text-shadow: 3px 3px 0 #ffd3e6; }
+    .pixel-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .pixel-btn {
       cursor: pointer;
       border: 3px solid var(--px-border);
       padding: 9px 14px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
-      box-shadow:
-        inset 3px 3px 0 #ffeef6,
-        inset -3px -3px 0 #d96b9d,
-        4px 4px 0 var(--px-border);
+      box-shadow: inset 3px 3px 0 #ffeef6, inset -3px -3px 0 #d96b9d, 4px 4px 0 var(--px-border);
       transition: transform 0.06s steps(2);
     }
-    .pixel-btn:active {
-      transform: translate(3px, 3px);
-      box-shadow: inset 2px 2px 0 #ffeef6, 1px 1px 0 var(--px-border);
-    }
-    .pixel-btn.menu-btn {
-      background: #ff9bc4;
-      color: #ffffff;
-      text-shadow: 2px 2px 0 var(--px-border);
-    }
-    .pixel-btn.play-btn {
-      background: #ff69a8;
-      color: #fff9fc;
-      text-shadow: 2px 2px 0 #8a2454;
-    }
-    .menu-drawer {
-      display: none;
-      max-width: 860px;
-      margin: 0 auto 14px;
-      padding: 12px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .pixel-btn:active { transform: translate(3px, 3px); box-shadow: inset 2px 2px 0 #ffeef6, 1px 1px 0 var(--px-border); }
+    .pixel-btn.menu-btn { background: #ff9bc4; color: #ffffff; text-shadow: 2px 2px 0 var(--px-border); }
+    .pixel-btn.play-btn { background: #ff69a8; color: #fff9fc; text-shadow: 2px 2px 0 #8a2454; }
+    .menu-drawer { display: none; max-width: 900px; margin: 0 auto 14px; padding: 12px; gap: 8px; flex-wrap: wrap; }
     .menu-drawer.open { display: flex; }
-    .menu-drawer a {
-      text-decoration: none;
-      color: var(--px-ink);
-      background: var(--px-card);
-      border: 3px solid var(--px-border);
-      box-shadow: 3px 3px 0 var(--px-border);
-      padding: 7px 11px;
-      font-size: 0.65rem;
-    }
-    .menu-drawer a:hover {
-      background: #ffbad6;
-    }
-    .window {
-      max-width: 860px;
-      margin: 0 auto;
-      overflow: hidden;
-    }
-    .titlebar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      background: var(--px-bar);
-      border-bottom: 4px solid var(--px-border);
-      color: #ffffff;
-      text-shadow: 2px 2px 0 var(--px-border);
-      font-size: 0.72rem;
-    }
+    .menu-drawer a { text-decoration: none; color: var(--px-ink); background: var(--px-card); border: 3px solid var(--px-border); box-shadow: 3px 3px 0 var(--px-border); padding: 7px 11px; font-size: 0.62rem; }
+    .menu-drawer a:hover { background: #ffbad6; }
+    .hud-strip { max-width: 900px; margin: 0 auto 14px; padding: 12px 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: center; }
+    .hearts-row { display: flex; gap: 6px; font-size: 1.15rem; color: #ff4f97; text-shadow: 2px 2px 0 #ffffff; }
+    .hp-bar { height: 18px; background: #2b0d1b; border: 3px solid var(--px-border); padding: 2px; display: flex; gap: 2px; }
+    .hp-fill { width: 86%; height: 100%; background: linear-gradient(90deg, #ff7eb6, #ff4f97); }
+    .hud-nav-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .mini-px-btn { cursor: pointer; border: 3px solid var(--px-border); background: #ff9bc4; color: #ffffff; text-shadow: 1px 1px 0 var(--px-border); padding: 6px 10px; font-size: 0.58rem; box-shadow: 3px 3px 0 var(--px-border); }
+    .mini-px-btn:active { transform: translate(2px, 2px); }
+    .window { max-width: 900px; margin: 0 auto; overflow: hidden; }
+    .titlebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 14px; background: var(--px-bar); border-bottom: 4px solid var(--px-border); color: #ffffff; text-shadow: 2px 2px 0 var(--px-border); font-size: 0.7rem; }
     .win-btns { display: flex; gap: 6px; }
-    .win-btns span {
-      width: 24px;
-      height: 24px;
-      display: grid;
-      place-items: center;
-      border: 3px solid var(--px-border);
-      background: #ffd9e8;
-      color: var(--px-border);
-      text-shadow: none;
-      font-size: 0.65rem;
-    }
-    .layout {
-      display: grid;
-      grid-template-columns: 250px 1fr;
-    }
-    @media (max-width: 720px) {
-      .layout { grid-template-columns: 1fr; }
-    }
-    .sidebar {
-      padding: 14px;
-      background: #ffe1ee;
-      border-right: 4px solid var(--px-border);
-      display: grid;
-      gap: 14px;
-      align-content: start;
-    }
-    @media (max-width: 720px) {
-      .sidebar { border-right: 0; border-bottom: 4px solid var(--px-border); }
-    }
-    .mini-box {
-      background: var(--px-card);
-      border: 3px solid var(--px-border);
-      box-shadow: 4px 4px 0 rgba(143, 61, 99, 0.35);
-      padding: 12px 10px;
-      text-align: center;
-    }
-    .mini-title {
-      display: block;
-      font-size: 0.65rem;
-      line-height: 1.5;
-      color: #b82967;
-    }
-    audio {
-      accent-color: #ff4f97;
-      filter: hue-rotate(-10deg) saturate(1.2);
-    }
-    .dias-grande {
-      font-size: 1.45rem;
-      color: #d62872;
-      line-height: 1.3;
-      margin-top: 8px;
-      text-shadow: 2px 2px 0 #ffd6e8;
-    }
-    .hora-circulo {
-      width: 118px;
-      height: 118px;
-      margin: 10px auto 0;
-      border: 4px solid var(--px-border);
-      background: #ffb6d5;
-      box-shadow: inset 3px 3px 0 #ffe8f2, 4px 4px 0 var(--px-border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-variant-numeric: tabular-nums;
-    }
-    .hora-circulo strong {
-      font-size: 0.72rem;
-      color: #4d1b33;
-    }
-    .hora-circulo small {
-      font-size: 0.55rem;
-      text-transform: uppercase;
-      color: #8f3d63;
-    }
+    .win-btns span { width: 24px; height: 24px; display: grid; place-items: center; border: 3px solid var(--px-border); background: #ffd9e8; color: var(--px-border); text-shadow: none; font-size: 0.65rem; }
+    .layout { display: grid; grid-template-columns: 280px 1fr; }
+    @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+    .sidebar { padding: 14px; background: #ffe1ee; border-right: 4px solid var(--px-border); display: grid; gap: 14px; align-content: start; }
+    @media (max-width: 760px) { .sidebar { border-right: 0; border-bottom: 4px solid var(--px-border); } }
+    .mini-box { background: var(--px-card); border: 3px solid var(--px-border); box-shadow: 4px 4px 0 rgba(143, 61, 99, 0.35); padding: 12px 10px; text-align: center; }
+    .mini-title { display: block; font-size: 0.62rem; line-height: 1.5; color: #b82967; }
+    .now-playing-box { background: linear-gradient(180deg, #ffbdd9, #ff96c2); border: 3px solid var(--px-border); box-shadow: inset 3px 3px 0 #ffeaf2, 4px 4px 0 rgba(143, 61, 99, 0.4); padding: 10px; display: grid; gap: 8px; text-align: left; }
+    .np-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .np-label { font-size: 0.56rem; color: #6b1d42; background: #fff2f8; border: 2px solid var(--px-border); padding: 3px 6px; }
+    .np-body { display: grid; grid-template-columns: 1fr 56px; gap: 8px; align-items: center; }
+    .np-song { font-size: 0.98rem; line-height: 1.1; color: #4d1b33; background: #fff7fa; border: 2px solid var(--px-border); padding: 6px 8px; }
+    .cd-disc { width: 56px; height: 56px; border-radius: 50%; border: 3px solid var(--px-border); background: conic-gradient(#ffd6e8 0deg, #c9e4ff 90deg, #fff3b0 180deg, #f2b8ff 270deg, #ffd6e8 360deg); display: grid; place-items: center; }
+    .cd-disc::after { content: "♥"; width: 18px; height: 18px; border-radius: 50%; background: #ff4f97; color: #fff; font-size: 0.65rem; display: grid; place-items: center; border: 2px solid var(--px-border); }
+    .cd-disc.spinning { animation: spinCd 3.2s linear infinite; }
+    @keyframes spinCd { to { transform: rotate(360deg); } }
+    .np-progress { height: 10px; background: #ffeaf2; border: 2px solid var(--px-border); overflow: hidden; }
+    .np-progress-fill { height: 100%; width: 0%; background: #ff4f97; }
+    .np-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .np-btn { cursor: pointer; border: 2px solid var(--px-border); background: #fff2f8; color: var(--px-ink); padding: 5px 4px; font-size: 0.56rem; box-shadow: 2px 2px 0 var(--px-border); }
+    .np-btn:active { transform: translate(2px, 2px); }
+    .dias-grande { font-size: 1.4rem; color: #d62872; line-height: 1.3; margin-top: 8px; text-shadow: 2px 2px 0 #ffd6e8; }
+    .hora-circulo { width: 118px; height: 118px; margin: 10px auto 0; border: 4px solid var(--px-border); background: #ffb6d5; box-shadow: inset 3px 3px 0 #ffe8f2, 4px 4px 0 var(--px-border); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-variant-numeric: tabular-nums; }
+    .hora-circulo strong { font-size: 0.72rem; color: #4d1b33; }
+    .hora-circulo small { font-size: 0.55rem; text-transform: uppercase; color: #8f3d63; }
     .friend-list { display: grid; gap: 8px; }
-    .tab-btn {
-      width: 100%;
-      text-align: left;
-      padding: 9px 10px;
-      border: 3px solid var(--px-border);
-      background: #fff0f6;
-      color: var(--px-ink);
-      font-size: 0.62rem;
-      line-height: 1.4;
-      cursor: pointer;
-      box-shadow: 3px 3px 0 var(--px-border);
-    }
-    .tab-btn.active {
-      background: var(--px-accent);
-      color: #ffffff;
-      text-shadow: 2px 2px 0 var(--px-border);
-    }
-    .main {
-      padding: 14px;
-      display: grid;
-      gap: 14px;
-    }
-    .screen {
-      background: var(--px-screen);
-      border: 4px solid var(--px-border);
-      box-shadow: inset 0 0 0 3px #ff85b8, 5px 5px 0 rgba(143, 61, 99, 0.4);
-      min-height: 290px;
-      display: grid;
-      place-items: center;
-      padding: 12px;
-      overflow: hidden;
-    }
-    .screen img {
-      max-width: 100%;
-      max-height: 380px;
-      border: 3px solid #ff9ec7;
-      object-fit: contain;
-    }
+    .tab-btn { width: 100%; text-align: left; padding: 9px 10px; border: 3px solid var(--px-border); background: #fff0f6; color: var(--px-ink); font-size: 0.58rem; line-height: 1.45; cursor: pointer; box-shadow: 3px 3px 0 var(--px-border); }
+    .tab-btn.active { background: var(--px-accent); color: #ffffff; text-shadow: 2px 2px 0 var(--px-border); }
+    .main { padding: 14px; display: grid; gap: 14px; }
+    .screen { background: var(--px-screen); border: 4px solid var(--px-border); box-shadow: inset 0 0 0 3px #ff85b8, 5px 5px 0 rgba(143, 61, 99, 0.4); min-height: 290px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 14px; overflow: hidden; text-align: center; }
+    .screen img { max-width: 100%; max-height: 360px; border: 3px solid #ff9ec7; object-fit: contain; }
     .screen img.pixel { image-rendering: pixelated; }
-    .chat-panel {
-      background: var(--px-card);
-      border: 3px solid var(--px-border);
-      box-shadow: 5px 5px 0 rgba(143, 61, 99, 0.35);
-      padding: 14px;
-      display: grid;
-      gap: 12px;
-    }
-    .bubble {
-      background: #ffe6f0;
-      border: 3px solid var(--px-border);
-      box-shadow: 3px 3px 0 rgba(143, 61, 99, 0.25);
-      padding: 12px;
-      line-height: 1.35;
-      font-size: 1.25rem;
-    }
-    .bubble-label {
-      display: block;
-      font-size: 0.65rem;
-      color: #b82967;
-      margin-bottom: 6px;
-      line-height: 1.5;
-    }
-    .gifts {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
-      margin-top: 8px;
-    }
-    .gift {
-      border: 3px solid var(--px-border);
-      background: #ffd6e7;
-      color: var(--px-ink);
-      padding: 12px 10px;
-      font-family: "VT323", "Courier New", monospace;
-      font-size: 1.15rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 4px 4px 0 var(--px-border);
-    }
-    .gift.opened {
-      background: #ff7ab2;
-      color: #ffffff;
-      text-shadow: 1px 1px 0 var(--px-border);
-    }
-    .credits {
-      max-width: 860px;
-      margin: 14px auto 0;
-      text-align: center;
-      font-size: 0.62rem;
-      line-height: 1.6;
-      color: #7a234b;
-      padding: 10px 14px;
-    }
-    .emoji-fall {
-      position: fixed;
-      top: -10vh;
-      font-family: "Press Start 2P", monospace;
-      font-size: 1.2rem;
-      color: #ff4f97;
-      text-shadow: 2px 2px 0 #ffffff;
-      pointer-events: none;
-      z-index: 9999;
-      animation: fall linear forwards;
-    }
-    @keyframes fall {
-      to { transform: translateY(115vh) rotate(360deg); opacity: 0.25; }
-    }
+    .screen-caption { display: none; flex-direction: column; gap: 6px; padding: 8px 12px; background: rgba(255, 234, 242, 0.14); border: 2px solid #ff9ec7; border-radius: 8px; max-width: 100%; }
+    .screen-caption.visible { display: flex; }
+    .caption-main { color: #ffd6e8; font-family: "VT323", "Courier New", monospace; font-size: 1.35rem; line-height: 1.25; }
+    .caption-lord { color: #ff9ec4; font-family: "Silkscreen", "Courier New", monospace; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.05em; }
+    .gallery-pager { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .chat-panel { background: var(--px-card); border: 3px solid var(--px-border); box-shadow: 5px 5px 0 rgba(143, 61, 99, 0.35); padding: 14px; display: grid; gap: 12px; }
+    .bubble { background: #ffe6f0; border: 3px solid var(--px-border); box-shadow: 3px 3px 0 rgba(143, 61, 99, 0.25); padding: 12px; line-height: 1.35; font-size: 1.25rem; }
+    .wish-bubble { background: linear-gradient(135deg, #ffd8ea, #f5e2ff); border: 3px solid var(--px-border); box-shadow: inset 3px 3px 0 #ffffff, 4px 4px 0 rgba(143, 61, 99, 0.35); padding: 14px; text-align: center; line-height: 1.35; font-size: 1.35rem; color: #7a1d4b; }
+    .bubble-label { display: block; font-size: 0.65rem; color: #b82967; margin-bottom: 6px; line-height: 1.5; }
+    .gifts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 8px; }
+    .gift { border: 3px solid var(--px-border); background: #ffd6e7; color: var(--px-ink); padding: 12px 10px; font-family: "VT323", "Courier New", monospace; font-size: 1.15rem; font-weight: 700; cursor: pointer; box-shadow: 4px 4px 0 var(--px-border); }
+    .gift.opened { background: #ff7ab2; color: #ffffff; text-shadow: 1px 1px 0 var(--px-border); }
+    .credits { max-width: 900px; margin: 14px auto 0; text-align: center; font-size: 0.62rem; line-height: 1.6; color: #7a234b; padding: 10px 14px; }
+    .emoji-fall { position: fixed; top: -10vh; font-family: "Press Start 2P", monospace; font-size: 1.2rem; color: #ff4f97; text-shadow: 2px 2px 0 #ffffff; pointer-events: none; z-index: 9999; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translateY(115vh) rotate(360deg); opacity: 0.25; } }
   </style>
 </head>
 <body>
+  <div class="welcome-overlay" id="welcome-screen">
+    <div class="welcome-card px-box">
+      <div class="welcome-hearts pixel-font">♥ ♥ ♥ ♥ ♥</div>
+      <h1 class="welcome-title pixel-font">WELCOME</h1>
+      <p class="welcome-sub">Para Mí Dulce Amor · mishca &amp; Enmanuel</p>
+      <button type="button" class="ready-btn pixel-font" onclick="entrarConReady()">READY</button>
+    </div>
+  </div>
   <header class="hero-top px-box">
     <h1 class="hero-title pixel-font">Para Mí Dulce Amor</h1>
     <div class="pixel-actions">
@@ -358,61 +212,89 @@
       <button type="button" class="pixel-btn pixel-font play-btn" id="btn-play" onclick="togglePlay()">▶ PLAY</button>
     </div>
   </header>
-
   <nav class="menu-drawer px-box" id="menu-drawer" aria-label="Menú rápido">
     <a href="#sec-musica" class="pixel-font">🍷 Música</a>
     <a href="#sec-dias" class="pixel-font">⏳ Días</a>
     <a href="#sec-galeria" class="pixel-font">🖼️ Galería</a>
     <a href="#sec-mensajes" class="pixel-font">💌 Carta</a>
   </nav>
-
+  <section class="hud-strip px-box" aria-label="Estado de amor">
+    <div>
+      <div class="hearts-row pixel-font" id="hearts-hud">♥ ♥ ♥ ♥ ♥</div>
+      <div class="hp-bar" style="margin-top:6px;"><div class="hp-fill" id="love-bar"></div></div>
+    </div>
+    <div class="hud-nav-btns">
+      <button type="button" class="mini-px-btn pixel-font" onclick="cambiarFoto(-1)">◀ BACK</button>
+      <button type="button" class="mini-px-btn pixel-font" onclick="cambiarFoto(1)">NEXT ▶</button>
+      <button type="button" class="mini-px-btn pixel-font" onclick="boostLove()">+ ♥ LOVE</button>
+    </div>
+  </section>
   <div class="window px-box">
     <div class="titlebar pixel-font">
       <span>🐾 mishca &amp; Enmanuel</span>
       <div class="win-btns">
-        <span>—</span>
-        <span>□</span>
-        <span>✕</span>
+        <span class="cjk-tag">我爱你</span>
+        <span>—</span><span>□</span><span>✕</span>
       </div>
     </div>
-
     <div class="layout">
       <aside class="sidebar">
-        <div class="mini-box" id="sec-musica">
-          <strong class="mini-title pixel-font">Somos Como La... 🍷🎶</strong>
-          <audio id="bg-audio" controls loop preload="metadata" style="width:100%; margin-top:10px;">
+        <div class="now-playing-box" id="sec-musica">
+          <div class="np-top">
+            <span class="np-label pixel-font">♫ NOW PLAYING</span>
+            <span class="np-label silk-font" id="np-status">PAUSED</span>
+          </div>
+          <div class="np-body">
+            <div class="np-song"><strong>Somos Como La... 🍷🎶</strong><br /><small>Chayanne - Bailando Bachata</small></div>
+            <div class="cd-disc" id="cd-disc" aria-hidden="true"></div>
+          </div>
+          <div class="np-progress"><div class="np-progress-fill" id="np-progress-fill"></div></div>
+          <div class="np-controls">
+            <button type="button" class="np-btn pixel-font" onclick="rewindAudio()">◀◀</button>
+            <button type="button" class="np-btn pixel-font" id="np-toggle" onclick="togglePlay()">▶/❚❚</button>
+            <button type="button" class="np-btn pixel-font" onclick="forwardAudio()">▶▶</button>
+          </div>
+          <audio id="bg-audio" controls loop preload="metadata" style="width:100%;">
             <source src="Chayanne - Bailando Bachata (Letra).mp3" type="audio/mpeg" />
           </audio>
         </div>
-
         <div class="mini-box" id="sec-dias">
           <strong class="mini-title pixel-font">Days together</strong>
           <div class="dias-grande pixel-font" id="dias">0 días</div>
-          <div class="hora-circulo" aria-label="Tiempo transcurrido en horas, minutos y segundos">
+          <div class="hora-circulo">
             <strong class="pixel-font" id="hora-juntos">00:00:00</strong>
             <small class="pixel-font">en curso</small>
           </div>
         </div>
-
         <div class="mini-box friend-list">
           <strong class="mini-title pixel-font">Galería</strong>
-          <button type="button" class="tab-btn pixel-font active" onclick="verFoto('pixel.png', true, this)">✨ Pixel art</button>
-          <button type="button" class="tab-btn pixel-font" onclick="verFoto('Rin.jpg', false, this)">💗 Rin</button>
-          <button type="button" class="tab-btn pixel-font" onclick="verFoto('Dibudibuj.jpg', false, this)">🎨 Dibujo</button>
+          <button type="button" class="tab-btn pixel-font active" onclick="irFoto(0)">✨ Pixel art</button>
+          <button type="button" class="tab-btn pixel-font" onclick="irFoto(1)">💗 Waguri &amp; Rintaro</button>
+          <button type="button" class="tab-btn pixel-font" onclick="irFoto(2)">🎨 Dibujo</button>
         </div>
       </aside>
-
       <main class="main">
         <div class="screen" id="sec-galeria">
           <img id="visor-foto" src="pixel.png" alt="Galería" class="pixel" />
+          <div class="screen-caption" id="caption-waguri">
+            <span class="caption-main">Tu serás mi rintaro y yo seré tu waguri</span>
+            <span class="caption-lord">My Lord &amp; My lady</span>
+          </div>
+          <div class="gallery-pager">
+            <button type="button" class="mini-px-btn pixel-font" onclick="cambiarFoto(-1)">◀◀ BACK</button>
+            <span class="silk-font" style="color:#ffd6e8; font-size:0.85rem;" id="foto-contador">1 / 3</span>
+            <button type="button" class="mini-px-btn pixel-font" onclick="cambiarFoto(1)">NEXT ▶▶</button>
+          </div>
         </div>
-
         <div class="chat-panel" id="sec-mensajes">
+          <div class="wish-bubble">
+            <strong class="bubble-label pixel-font">✦ Deseo pendiente ✦</strong>
+            Algún día vamos a cantar sobredosis juntos cara a cara
+          </div>
           <div class="bubble">
             <strong class="bubble-label pixel-font">Postdata to my lover</strong>
             Amor, se que no sirvo para esto y me está quedando culero está monda, pero apesar de todo espero que te guste porque lo hice con toda la paciencia que tengo 😽🔪
           </div>
-
           <div class="bubble">
             <strong class="bubble-label pixel-font">☆Loquita Quiere decir:</strong>
             <div class="gifts">
@@ -421,100 +303,68 @@
               <button type="button" class="gift" onclick="abrirRegalo(this, '¿Ya te he dicho que te amo? Te amo x1000')">💗🐾 Meow 3</button>
             </div>
           </div>
-
           <div class="bubble">
-            Desde que te conocí, mi vida es más alegre y bonita;
-            sonrío a la pantalla como una loquita y me pregunto ¿por qué? Es porque conocí a un chico dulce.
-            Cada día pienso en ese chico tan tierno antes de dormir y al despertar.
-            Quiero conocer sus gustos, aprender de sus hobbies, escucharlo y apoyarlo en lo que sea aunque no entienda ni monda.
-            Quiero estar ahí para él, por y para siempre. 💕
-            Y el chico dulce del que me enamore se llama Enmanuel Díaz. 🌟
+            Desde que te conocí, mi vida es más alegre y bonita; sonrío a la pantalla como una loquita y me pregunto ¿por qué? Es porque conocí a un chico dulce. Cada día pienso en ese chico tan tierno antes de dormir y al despertar. Quiero conocer sus gustos, aprender de sus hobbies, escucharlo y apoyarlo en lo que sea aunque no entienda ni monda. Quiero estar ahí para él, por y para siempre. 💕 Y el chico dulce del que me enamore se llama Enmanuel Díaz. 🌟
           </div>
         </div>
       </main>
     </div>
   </div>
-
-  <footer class="credits px-box pixel-font">
-    Créditos: Sami. Hecho con mucha paciencia
-  </footer>
-
+  <footer class="credits px-box pixel-font">Créditos: Sami. Hecho con mucha paciencia</footer>
   <script>
-    const FECHA_INICIO = "2026-10-24";
-    const HORA_INICIO = "00:00:00";
-
+    const FECHA_INICIO = "2026-10-24", HORA_INICIO = "00:00:00";
+    const fotos = [
+      { src: "pixel.png", pixel: true, caption: false },
+      { src: "Rin.jpg", pixel: false, caption: true },
+      { src: "IMG_20261129_203616.jpg", pixel: false, caption: false }
+    ];
+    let fotoActual = 0, loveLevel = 86;
+    const audio = document.getElementById("bg-audio"), btnPlay = document.getElementById("btn-play");
+    const npStatus = document.getElementById("np-status"), cdDisc = document.getElementById("cd-disc"), npFill = document.getElementById("np-progress-fill");
+    const pad = (n) => String(n).padStart(2, "0");
     function actualizarContador() {
-      const inicio = new Date(`${FECHA_INICIO}T${HORA_INICIO}`);
-      const ahora = new Date();
-      const diffMs = Math.max(0, ahora - inicio);
-
-      const totalSegundos = Math.floor(diffMs / 1000);
-      const dias = Math.floor(totalSegundos / 86400);
-      const horas = Math.floor((totalSegundos % 86400) / 3600);
-      const minutos = Math.floor((totalSegundos % 3600) / 60);
-      const segundos = totalSegundos % 60;
-
-      const pad = (n) => String(n).padStart(2, "0");
-      document.getElementById("dias").textContent = `${dias} días`;
-      document.getElementById("hora-juntos").textContent =
-        `${pad(horas)}:${pad(minutos)}:${pad(segundos)}`;
+      const diffMs = Math.max(0, new Date() - new Date(`${FECHA_INICIO}T${HORA_INICIO}`));
+      const s = Math.floor(diffMs / 1000);
+      document.getElementById("dias").textContent = `${Math.floor(s / 86400)} días`;
+      document.getElementById("hora-juntos").textContent = `${pad(Math.floor((s % 86400) / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
     }
-
-    function toggleMenu() {
-      document.getElementById("menu-drawer").classList.toggle("open");
-    }
-
-    const audio = document.getElementById("bg-audio");
-    const btnPlay = document.getElementById("btn-play");
-
-    function syncPlayLabel() {
-      if (!audio || !btnPlay) return;
-      btnPlay.textContent = audio.paused ? "▶ PLAY" : "❚❚ PAUSE";
-    }
-
-    function togglePlay() {
+    function entrarConReady() { document.getElementById("welcome-screen").classList.add("hidden"); if (audio) audio.play().catch(() => {}); }
+    function toggleMenu() { document.getElementById("menu-drawer").classList.toggle("open"); }
+    function syncAudioUI() {
       if (!audio) return;
-      if (audio.paused) {
-        audio.play().catch(() => {});
-      } else {
-        audio.pause();
-      }
-      syncPlayLabel();
+      const p = audio.paused;
+      if (btnPlay) btnPlay.textContent = p ? "▶ PLAY" : "❚❚ PAUSE";
+      if (npStatus) npStatus.textContent = p ? "PAUSED" : "PLAYING";
+      if (cdDisc) cdDisc.classList.toggle("spinning", !p);
     }
-
+    function togglePlay() { if (audio) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); syncAudioUI(); } }
+    function rewindAudio() { if (audio) audio.currentTime = Math.max(0, audio.currentTime - 10); }
+    function forwardAudio() { if (audio && Number.isFinite(audio.duration)) audio.currentTime = Math.min(audio.duration, audio.currentTime + 10); }
     if (audio) {
-      audio.addEventListener("play", syncPlayLabel);
-      audio.addEventListener("pause", syncPlayLabel);
+      audio.addEventListener("play", syncAudioUI);
+      audio.addEventListener("pause", syncAudioUI);
+      audio.addEventListener("timeupdate", () => { if (npFill && audio.duration) npFill.style.width = `${(audio.currentTime / audio.duration) * 100}%`; });
     }
-
-    function verFoto(src, esPixel, btn) {
-      const visor = document.getElementById("visor-foto");
-      visor.src = src;
-      visor.className = esPixel ? "pixel" : "";
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+    function irFoto(idx) {
+      fotoActual = (idx + fotos.length) % fotos.length;
+      const item = fotos[fotoActual], visor = document.getElementById("visor-foto");
+      visor.onerror = null; visor.src = item.src; visor.className = item.pixel ? "pixel" : "";
+      document.getElementById("caption-waguri").classList.toggle("visible", item.caption);
+      document.getElementById("foto-contador").textContent = `${fotoActual + 1} / ${fotos.length}`;
+      document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === fotoActual));
     }
-
-    function abrirRegalo(el, mensaje) {
-      el.classList.add("opened");
-      el.textContent = mensaje;
-    }
-
-    actualizarContador();
-    setInterval(actualizarContador, 1000);
-
-    const emojis = ["★", "❄", "❖", "☆", "♪"];
-    function crearEmoji() {
+    function cambiarFoto(d) { irFoto(fotoActual + d); }
+    function boostLove() { loveLevel = loveLevel >= 100 ? 60 : Math.min(100, loveLevel + 14); document.getElementById("love-bar").style.width = `${loveLevel}%`; }
+    function abrirRegalo(el, m) { el.classList.add("opened"); el.textContent = m; }
+    actualizarContador(); setInterval(actualizarContador, 1000);
+    const emojis = ["★", "♥", "❖", "☆", "♪"];
+    setInterval(() => {
       const el = document.createElement("div");
-      el.className = "emoji-fall";
-      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-      el.style.left = Math.random() * 100 + "vw";
-      el.style.fontSize = (Math.random() * 0.8 + 0.9) + "rem";
+      el.className = "emoji-fall"; el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + "vw"; el.style.fontSize = (Math.random() * 0.8 + 0.9) + "rem";
       el.style.animationDuration = (Math.random() * 3 + 4) + "s";
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 7000);
-    }
-    setInterval(crearEmoji, 450);
+      document.body.appendChild(el); setTimeout(() => el.remove(), 7000);
+    }, 450);
   </script>
 </body>
 </html>
