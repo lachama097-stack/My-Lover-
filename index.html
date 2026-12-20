@@ -41,6 +41,7 @@
     .px-box { background:var(--px-panel); border:4px solid var(--px-border); box-shadow:inset 4px 4px 0 var(--px-highlight),inset -4px -4px 0 #f3a6c8,6px 6px 0 rgba(143,61,99,.45); }
     .px-sticker { display:inline-flex; align-items:center; justify-content:center; image-rendering:pixelated; filter:drop-shadow(2px 2px 0 rgba(143,61,99,.35)); }
     .px-img-icon { width:28px; height:28px; object-fit:contain; image-rendering:pixelated; border:2px solid var(--px-border); border-radius:6px; background:#fff7fa; padding:2px; }
+    .px-img-bow-lg { width:44px; height:44px; object-fit:contain; image-rendering:pixelated; border:2px solid var(--px-border); border-radius:10px; background:#fff7fa; padding:3px; box-shadow:2px 2px 0 rgba(143,61,99,.3); }
     .welcome-overlay { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; padding:20px; background:linear-gradient(180deg,rgba(255,233,244,.84),rgba(246,169,210,.88)),url("1000037839.jpg") center/cover no-repeat,url("1000037838.jpg") center/cover no-repeat; transition:opacity .3s ease,visibility .3s ease; }
     .welcome-overlay.hidden { opacity:0; visibility:hidden; pointer-events:none; }
     .welcome-card { width:min(640px,100%); padding:32px 22px; text-align:center; display:grid; gap:18px; justify-items:center; background:rgba(255,244,249,.93); border-color:#ff69a8; box-shadow:inset 0 0 0 3px #ffd6e8,inset -4px -4px 0 #f3a6c8,8px 8px 0 rgba(143,61,99,.45); }
@@ -106,10 +107,13 @@
     .tab-btn { cursor:pointer; width:100%; text-align:left; padding:9px 10px; border:3px solid var(--px-border); background:#fff0f6; color:var(--px-ink); font-size:.58rem; box-shadow:3px 3px 0 var(--px-border); }
     .tab-btn.active { background:var(--px-accent); color:#fff; }
     .main { padding:14px; display:grid; gap:16px; }
-    .screen { position:relative; background:var(--px-screen); border:4px solid var(--px-border); outline:4px dashed #ffb8d9; outline-offset:-9px; min-height:310px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:20px 16px; text-align:center; box-shadow:inset 0 0 0 3px #ff69a8,6px 6px 0 rgba(143,61,99,.35); }
+    .screen { position:relative; background:var(--px-screen); border:4px solid var(--px-border); outline:4px dashed #ffb8d9; outline-offset:-9px; min-height:310px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:22px 46px; text-align:center; box-shadow:inset 0 0 0 3px #ff69a8,6px 6px 0 rgba(143,61,99,.35); }
     .screen.deco-frame { background:radial-gradient(circle at top left,rgba(255,158,199,.22),transparent 42%),radial-gradient(circle at bottom right,rgba(231,198,255,.22),transparent 45%),var(--px-screen); border-color:#ff69a8; }
     .frame-ribbon { display:inline-flex; align-items:center; gap:8px; padding:4px 10px; background:#ffeaf2; color:#b82967; border:2px solid var(--px-border); font-size:.58rem; box-shadow:2px 2px 0 #ff9ec4; }
-    .frame-wing { width:34px; height:34px; object-fit:contain; image-rendering:pixelated; border-radius:8px; border:2px solid var(--px-border); background:#140710; }
+    .frame-wing { position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; object-fit:contain; image-rendering:pixelated; border-radius:8px; border:2px solid #ffd6e8; background:#140710; box-shadow:0 0 8px rgba(255,105,168,.5); }
+    .frame-wing--left { left:8px; }
+    .frame-wing--right { right:8px; transform:translateY(-50%) scaleX(-1); }
+    @media (max-width:600px) { .screen { padding:20px 14px; } .frame-wing { width:28px; height:28px; top:14px; transform:none; } .frame-wing--left { left:12px; } .frame-wing--right { right:12px; transform:scaleX(-1); } }
     .screen img.gallery-photo { max-width:100%; max-height:350px; border:3px solid #ffd6e8; box-shadow:0 0 0 3px #ff5c9d,4px 4px 0 #8f3d63; object-fit:contain; }
     .screen img.pixel { image-rendering:pixelated; }
     .screen-caption { display:none; flex-direction:column; gap:6px; padding:8px 12px; background:rgba(255,234,242,.14); border:2px solid #ff9ec7; border-radius:8px; }
@@ -121,8 +125,23 @@
     .bubble,.wish-bubble,.reminder-win,.rating-card,.piston-box,.secret-meow { border:3px solid var(--px-border); box-shadow:3px 3px 0 rgba(143,61,99,.25); padding:12px; line-height:1.35; font-size:1.25rem; }
     .bubble { background:#ffe6f0; }
     .wish-bubble { background:linear-gradient(135deg,#ffd8ea,#f5e2ff); text-align:center; color:#7a1d4b; display:grid; align-content:center; }
-    .piston-box { background:linear-gradient(180deg,#fff2f8,#ffd6e8); text-align:center; display:grid; gap:6px; justify-items:center; align-content:center; }
-    .piston-note { font-family:"Silkscreen",monospace; font-size:.82rem; color:#c92a6d; }
+    .piston-box {
+      position:relative;
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,.32) 0 10px, transparent 10px 20px),
+        linear-gradient(135deg,#ffb8d9 0%,#ffe5f1 48%,#e8c8ff 100%);
+      outline:3px dashed #fff;
+      outline-offset:-7px;
+      text-align:center;
+      display:grid;
+      gap:5px;
+      justify-items:center;
+      align-content:center;
+      padding:16px 14px;
+      box-shadow:inset 0 0 0 3px #ff7ab2,4px 4px 0 rgba(143,61,99,.38);
+    }
+    .piston-note { font-family:"Silkscreen",monospace; font-size:.86rem; color:#9c1b59; text-shadow:1px 1px 0 #fff; }
+    .piston-sub { font-family:"VT323",monospace; font-size:1.05rem; color:#6b1d42; background:rgba(255,255,255,.78); border:2px solid var(--px-border); padding:1px 8px; border-radius:6px; }
     .poke-box {
       position:relative;
       background:
@@ -142,46 +161,13 @@
       padding:16px 18px;
       box-shadow:inset 0 0 0 3px #fff,5px 5px 0 rgba(143,61,99,.42);
     }
-    .poke-badge {
-      position:absolute;
-      top:-12px;
-      left:14px;
-      background:#ff69a8;
-      color:#fff;
-      border:3px solid var(--px-border);
-      padding:2px 8px;
-      font-size:.52rem;
-      text-shadow:1px 1px 0 var(--px-border);
-      box-shadow:2px 2px 0 var(--px-border);
-    }
-    .poke-orb-wrap {
-      width:64px;
-      height:64px;
-      border-radius:50%;
-      background:#fff;
-      border:3px solid var(--px-border);
-      box-shadow:0 0 0 4px #ffd6e8,0 0 16px rgba(255,92,157,.45);
-      display:grid;
-      place-items:center;
-      animation:pokePulse 2.2s ease-in-out infinite;
-      flex-shrink:0;
-    }
+    .poke-badge { position:absolute; top:-12px; left:14px; background:#ff69a8; color:#fff; border:3px solid var(--px-border); padding:2px 8px; font-size:.52rem; text-shadow:1px 1px 0 var(--px-border); box-shadow:2px 2px 0 var(--px-border); }
+    .poke-orb-wrap { width:64px; height:64px; border-radius:50%; background:#fff; border:3px solid var(--px-border); box-shadow:0 0 0 4px #ffd6e8,0 0 16px rgba(255,92,157,.45); display:grid; place-items:center; animation:pokePulse 2.2s ease-in-out infinite; flex-shrink:0; }
     .poke-sticker { width:48px; height:48px; object-fit:contain; image-rendering:pixelated; border:0; background:transparent; padding:0; }
     .poke-copy { display:grid; gap:4px; max-width:250px; }
     .poke-copy strong { color:#b82967; font-family:"Silkscreen",monospace; font-size:.82rem; }
     .poke-copy span { color:#5c213d; font-size:1.15rem; line-height:1.2; }
-    .poke-wing {
-      width:56px;
-      height:56px;
-      object-fit:contain;
-      image-rendering:pixelated;
-      border-radius:10px;
-      border:2px solid var(--px-border);
-      background:#140710;
-      box-shadow:3px 3px 0 rgba(143,61,99,.35);
-      animation:wingFloat 2.4s ease-in-out infinite;
-      flex-shrink:0;
-    }
+    .poke-wing { width:56px; height:56px; object-fit:contain; image-rendering:pixelated; border-radius:10px; border:2px solid var(--px-border); background:#140710; box-shadow:3px 3px 0 rgba(143,61,99,.35); animation:wingFloat 2.4s ease-in-out infinite; flex-shrink:0; }
     @keyframes pokePulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.06); } }
     @keyframes wingFloat { 0%,100% { transform:translateY(0) rotate(-3deg); } 50% { transform:translateY(-5px) rotate(4deg); } }
     .rating-card { background:#fff0f6; display:grid; gap:10px; }
@@ -211,7 +197,7 @@
     .finale-tab { cursor:pointer; border:3px solid var(--px-border); background:#fff2f8; color:var(--px-ink); padding:8px 12px; font-size:.58rem; box-shadow:3px 3px 0 var(--px-border); }
     .finale-tab.active { background:#ff69a8; color:#fff; text-shadow:1px 1px 0 var(--px-border); }
     .finale-msg { background:#fff7fa; border:3px dashed var(--px-border); padding:12px 14px; font-size:1.32rem; color:#6b1d42; line-height:1.35; }
-    .credits { text-align:center; font-size:.62rem; color:#7a234b; padding:10px 14px; }
+    .credits { text-align:center; font-size:.62rem; color:#7a234b; padding:12px 14px; line-height:1.8; }
     .emoji-fall { position:fixed; top:-10vh; font-family:"Press Start 2P",monospace; color:#ff4f97; text-shadow:2px 2px 0 #fff; pointer-events:none; z-index:9999; animation:fall linear forwards; }
     @keyframes fall { to { transform:translateY(115vh) rotate(360deg); opacity:.25; } }
   </style>
@@ -296,7 +282,7 @@
         </div>
         <div class="mini-box cute-days-box" id="sec-dias">
           <div class="cute-badges">
-            <img src="a40437e33c32ed0c611e1394bd73a50b.jpg" alt="Moño pixel" class="px-img-icon" onerror="this.style.display='none'" />
+            <img src="a40437e33c32ed0c611e1394bd73a50b.jpg" alt="Moño pixel" class="px-img-bow-lg" onerror="this.style.display='none'" />
             <strong class="mini-title pixel-font" style="margin:0;">Days together</strong>
             <span class="px-sticker" id="px-cat-days"></span>
           </div>
@@ -325,11 +311,9 @@
       <main class="main">
         <div class="screen deco-frame" id="sec-galeria">
           <div class="frame-ribbon pixel-font" id="frame-ribbon">✦ ♥ PIXEL FRAME ♥ ✦</div>
-          <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;">
-            <img src="e825c51a3240ae47171cbfbdd6d59144.gif" alt="Ala pixel izquierda" class="frame-wing" onerror="this.style.display='none'" />
-            <img id="visor-foto" src="pixel.png" alt="Galería" class="gallery-photo pixel" />
-            <img src="e825c51a3240ae47171cbfbdd6d59144.gif" alt="Ala pixel derecha" class="frame-wing" style="transform:scaleX(-1);" onerror="this.style.display='none'" />
-          </div>
+          <img src="e825c51a3240ae47171cbfbdd6d59144.gif" alt="Ala pixel izquierda" class="frame-wing frame-wing--left" onerror="this.style.display='none'" />
+          <img id="visor-foto" src="pixel.png" alt="Galería" class="gallery-photo pixel" />
+          <img src="e825c51a3240ae47171cbfbdd6d59144.gif" alt="Ala pixel derecha" class="frame-wing frame-wing--right" onerror="this.style.display='none'" />
           <div class="screen-caption" id="caption-waguri">
             <span class="caption-main">Tu serás mi rintaro y yo seré tu waguri</span>
             <span class="caption-lord">My Lord &amp; My lady</span>
@@ -344,11 +328,12 @@
           <div class="piston-box">
             <span class="px-sticker" id="px-piston-cup"></span>
             <div class="piston-note">Eres mi Copa Pistón</div>
+            <div class="piston-sub">Referencia a tu peli favorita</div>
           </div>
           <div class="poke-box">
             <span class="poke-badge pixel-font">♥ MASTER BALL ♥</span>
             <div class="poke-orb-wrap">
-              <img src="1895c7f3e19d19aa3912686c0b9f02e7.jpg" alt="Pokébola rosa pixel" class="poke-sticker" onerror="this.style.display='none'" />
+              <img src="1895c7f3e19d19aa3912686c0b9f02e7_1797782689069edit.jpg" alt="Pokébola rosa pixel" class="poke-sticker" onerror="this.style.display='none'" />
             </div>
             <div class="poke-copy">
               <strong>Pokébola rosa activada</strong>
@@ -361,8 +346,8 @@
           <div class="bubble">
             <strong class="bubble-label pixel-font">☆Loquita Quiere decir:</strong>
             <div class="gifts">
-              <button type="button" class="gift" onclick="abrirRegalo(this,'Enmanuel Alejandro Diaz Quero, Amorcito papi chulo, te amo muchísimo ❤️')">💗🐾 Meow 1</button>
-              <button type="button" class="gift" onclick="abrirRegalo(this,'Te amo')">💗🐾 Meow 2</button>
+              <button type="button" class="gift" onclick="abrirRegalo(this,'Enmanuel, amorcito, papi chulo, te amo muchísimo')">💗🐾 Meow 1</button>
+              <button type="button" class="gift" onclick="abrirRegalo(this,'Si me das un chocolate te doy dos besos y un abrazo extra 🍫💗')">💗🐾 Meow 2</button>
               <button type="button" class="gift" onclick="abrirRegalo(this,'¿Ya te he dicho que te amo? Te amo x1000')">💗🐾 Meow 3</button>
             </div>
             <div class="secret-meow" id="secret-meow">
@@ -402,7 +387,12 @@
     </div>
     <div class="finale-msg" id="finale-msg">Feliz Navidad, amor: que esta noche te abrace bonito y me guarde un chocolate tuyo. 🎄💗</div>
   </section>
-  <footer class="credits px-box pixel-font">Créditos: Sami. Hecho con mucha paciencia</footer>
+  <footer class="credits px-box pixel-font">
+    Créditos: A la loquita enamorada, Samii.<br />
+    Pinterest<br />
+    Y la IA<br />
+    Hecho con paciencia y a puros errores.
+  </footer>
   <script>
     const FECHA_INICIO="2026-10-24",HORA_INICIO="00:00:00";
     const fotos=[
@@ -412,8 +402,8 @@
     ];
     const tracks=[
       {src:"Chayanne - Bailando Bachata (Letra).mp3",title:"Bailando Bachata 🍷🎶",artist:"Chayanne",note:"Bachata de domingo para dedicarte 🍷"},
-      {src:"Tainy, Anuel AA, Ozuna - Adicto (Official Video).mp3",title:"Adicto 🎧💗",artist:"Tainy, Anuel AA, Ozuna",note:"Sé que es tu canción favorita, espero que te guste"},
-      {src:"Romeo Santos - Sobredosis (Letra Lyrics) ft. Ozuna.mp3",title:"Sobredosis ✨🎶",artist:"Romeo Santos ft. Ozuna",note:"La primera canción que te cante en un audio"}
+      {src:"Tainy, Anuel AA, Ozuna - Adicto (Official Video).mp3",title:"Adicto 🎧💗",artist:"Tainy, Anuel AA, Ozuna",note:"Sé que es tu canción favorita así que espero que te guste escucharla por aquí 🌸🎧"},
+      {src:"Romeo Santos - Sobredosis (Letra Lyrics) ft. Ozuna.mp3",title:"Sobredosis ✨🎶",artist:"Romeo Santos ft. Ozuna",note:"otra bachata por qué ¿no?"}
     ];
     const cierres=[
       "Feliz Navidad, amor: que esta noche te abrace bonito y me guarde un chocolate tuyo. 🎄💗",
