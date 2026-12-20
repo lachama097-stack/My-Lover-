@@ -118,14 +118,72 @@
     .caption-lord { color:#ff9ec4; font-family:"Silkscreen",monospace; font-size:.9rem; font-weight:700; }
     .split-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
     .chat-panel { display:grid; gap:14px; }
-    .bubble,.wish-bubble,.reminder-win,.rating-card,.piston-box,.poke-box,.secret-meow { border:3px solid var(--px-border); box-shadow:3px 3px 0 rgba(143,61,99,.25); padding:12px; line-height:1.35; font-size:1.25rem; }
+    .bubble,.wish-bubble,.reminder-win,.rating-card,.piston-box,.secret-meow { border:3px solid var(--px-border); box-shadow:3px 3px 0 rgba(143,61,99,.25); padding:12px; line-height:1.35; font-size:1.25rem; }
     .bubble { background:#ffe6f0; }
     .wish-bubble { background:linear-gradient(135deg,#ffd8ea,#f5e2ff); text-align:center; color:#7a1d4b; display:grid; align-content:center; }
     .piston-box { background:linear-gradient(180deg,#fff2f8,#ffd6e8); text-align:center; display:grid; gap:6px; justify-items:center; align-content:center; }
     .piston-note { font-family:"Silkscreen",monospace; font-size:.82rem; color:#c92a6d; }
-    .poke-box { background:linear-gradient(135deg,#fff0f6,#ffe0ee); display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; text-align:center; }
-    .poke-sticker { width:48px; height:48px; object-fit:contain; image-rendering:pixelated; border:2px solid var(--px-border); background:#fff; padding:3px; }
-    .poke-wing { width:48px; height:48px; object-fit:contain; image-rendering:pixelated; border-radius:8px; border:2px solid var(--px-border); background:#140710; }
+    .poke-box {
+      position:relative;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(255,255,255,.85) 0 4px, transparent 5px),
+        radial-gradient(circle at 88% 78%, rgba(255,255,255,.75) 0 3px, transparent 4px),
+        linear-gradient(135deg,#fff5fa 0%,#ffd6e8 52%,#f4dcff 100%);
+      border:4px solid var(--px-border);
+      outline:3px dashed #ff8ec0;
+      outline-offset:-7px;
+      border-radius:14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:14px;
+      flex-wrap:wrap;
+      text-align:left;
+      padding:16px 18px;
+      box-shadow:inset 0 0 0 3px #fff,5px 5px 0 rgba(143,61,99,.42);
+    }
+    .poke-badge {
+      position:absolute;
+      top:-12px;
+      left:14px;
+      background:#ff69a8;
+      color:#fff;
+      border:3px solid var(--px-border);
+      padding:2px 8px;
+      font-size:.52rem;
+      text-shadow:1px 1px 0 var(--px-border);
+      box-shadow:2px 2px 0 var(--px-border);
+    }
+    .poke-orb-wrap {
+      width:64px;
+      height:64px;
+      border-radius:50%;
+      background:#fff;
+      border:3px solid var(--px-border);
+      box-shadow:0 0 0 4px #ffd6e8,0 0 16px rgba(255,92,157,.45);
+      display:grid;
+      place-items:center;
+      animation:pokePulse 2.2s ease-in-out infinite;
+      flex-shrink:0;
+    }
+    .poke-sticker { width:48px; height:48px; object-fit:contain; image-rendering:pixelated; border:0; background:transparent; padding:0; }
+    .poke-copy { display:grid; gap:4px; max-width:250px; }
+    .poke-copy strong { color:#b82967; font-family:"Silkscreen",monospace; font-size:.82rem; }
+    .poke-copy span { color:#5c213d; font-size:1.15rem; line-height:1.2; }
+    .poke-wing {
+      width:56px;
+      height:56px;
+      object-fit:contain;
+      image-rendering:pixelated;
+      border-radius:10px;
+      border:2px solid var(--px-border);
+      background:#140710;
+      box-shadow:3px 3px 0 rgba(143,61,99,.35);
+      animation:wingFloat 2.4s ease-in-out infinite;
+      flex-shrink:0;
+    }
+    @keyframes pokePulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.06); } }
+    @keyframes wingFloat { 0%,100% { transform:translateY(0) rotate(-3deg); } 50% { transform:translateY(-5px) rotate(4deg); } }
     .rating-card { background:#fff0f6; display:grid; gap:10px; }
     .rating-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; background:#ffe2ee; border:2px solid var(--px-border); }
     .rating-label { font-family:"Silkscreen",monospace; font-size:.82rem; color:#d64582; }
@@ -288,8 +346,14 @@
             <div class="piston-note">Eres mi Copa Pistón</div>
           </div>
           <div class="poke-box">
-            <img src="1895c7f3e19d19aa3912686c0b9f02e7.jpg" alt="Pokébola rosa pixel" class="poke-sticker" onerror="this.style.display='none'" />
-            <div><strong>Pokébola rosa activada:</strong> ya eres parte de mi equipo favorito.</div>
+            <span class="poke-badge pixel-font">♥ MASTER BALL ♥</span>
+            <div class="poke-orb-wrap">
+              <img src="1895c7f3e19d19aa3912686c0b9f02e7.jpg" alt="Pokébola rosa pixel" class="poke-sticker" onerror="this.style.display='none'" />
+            </div>
+            <div class="poke-copy">
+              <strong>Pokébola rosa activada</strong>
+              <span>Ya eres parte de mi equipo favorito, sin opción a escaparte. 🐾💗</span>
+            </div>
             <img src="e825c51a3240ae47171cbfbdd6d59144.gif" alt="Ala pixel" class="poke-wing" onerror="this.style.display='none'" />
           </div>
         </div>
