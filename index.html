@@ -71,12 +71,20 @@
         opacity: 0.2;
       }
     }
+    
   </style>
 </head>
 <body>
+  <section class="card">
+      <h2>Love You 🎵</h2>
+      <audio controls preload="metadata" style="width:100%">
+        <source src="Chayanne - Bailando Bachata (Letra).mp3" type="audio/mpeg" />
+      </audio>
+    </section>
+</div>
   <div class="wrap">
     <section class="card">
-      <h1>Nuestro rincón ❤️</h1>
+     <h1>Nuestro rincón ❤️</h1>
       <p>Cambia el fondo:</p>
       <button class="theme-btn" onclick="setTheme('#2b1024','#5c1d3d')">Vino & Rosa</button>
       <button class="theme-btn" onclick="setTheme('#101935','#284b63')">Noche Azul</button>
@@ -106,14 +114,6 @@
         <button class="gift" onclick="abrirRegalo(this, 'Cumplir si o si lo de 4 años')">🎁 Regalito 3</button>
       </div>
     </section>
-
-    <section class="card">
-      <h2>Love You 🎵</h2>
-      <audio controls preload="metadata" style="width:100%">
-        <source src="Chayanne - Bailando Bachata (Letra).mp3" type="audio/mpeg" />
-      </audio>
-    </section>
-  </div>
 
   <script>
     const FECHA_INICIO = "2026-10-24";
