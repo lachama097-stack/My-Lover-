@@ -5,3 +5,123 @@ commit -m "first commit"
 branch -M main
 remote add origin https://github.com/lachama097-stack/My-Lover-.git
 push -u origin main
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti ❤️</title>
+  <style>
+    :root {
+      --bg-1: #2b1024;
+      --bg-2: #5c1d3d;
+      --card: rgba(255, 255, 255, 0.12);
+      --text: #fff7fa;
+      --accent: #ff7aa2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background: radial-gradient(circle at top, var(--bg-2), var(--bg-1));
+      padding: 24px 16px 60px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 18px; }
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    h1, h2 { margin: 0 0 10px; }
+    .contador { font-size: 2rem; font-weight: 800; color: #ffd1e0; }
+    .gifts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .gift {
+      background: rgba(0,0,0,0.22);
+      border: 1px dashed rgba(255,255,255,0.35);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .gift.opened { border-style: solid; background: rgba(255, 122, 162, 0.25); }
+    button.theme-btn {
+      background: var(--accent);
+      color: #220814;
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card">
+      <h1>Nuestro rincón ❤️</h1>
+      <p>Cambia el fondo:</p>
+      <button class="theme-btn" onclick="setTheme('#2b1024','#5c1d3d')">Vino & Rosa</button>
+      <button class="theme-btn" onclick="setTheme('#101935','#284b63')">Noche Azul</button>
+      <button class="theme-btn" onclick="setTheme('#1f1a17','#593e2e')">Carta Antigua</button>
+    </section>
+
+    <section class="card">
+      <h2>Contador de días juntos</h2>
+      <div class="contador" id="dias">Calculando...</div>
+      <small>Edita la fecha de inicio en el código (línea <code>FECHA_INICIO</code>).</small>
+    </section>
+
+    <section class="card">
+      <h2>Carta para ti</h2>
+      <p>
+        Amor, hice este espacio solo para ti. Gracias por cada risa, cada llamada
+        y por hacer mis días más bonitos. Aquí tienes unos regalitos virtuales:
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Regalitos 🎁</h2>
+      <div class="gifts">
+        <button class="gift" onclick="abrirRegalo(this, 'Vale por un abrazo infinito 🤗')">🎁 Regalito 1</button>
+        <button class="gift" onclick="abrirRegalo(this, 'Vale por elegir tú la película y cena 🍕')">🎁 Regalito 2</button>
+        <button class="gift" onclick="abrirRegalo(this, 'Vale por una cita sorpresa ✨')">🎁 Regalito 3</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Nuestra música 🎵</h2>
+      <p>Pega aquí un enlace directo a un <code>.mp3</code> o cambia este bloque por el código de insertar de Spotify/YouTube:</p>
+      <audio controls style="width:100%">
+        <source src="" type="audio/mpeg" />
+      </audio>
+    </section>
+  </div>
+
+  <script>
+    const FECHA_INICIO = "2026-10-24"; // Cambia a su fecha AAAA-MM-DD
+    function actualizarContador() {
+      const inicio = new Date(FECHA_INICIO + "T00:00:00");
+      const ahora = new Date();
+      const diff = Math.max(0, Math.floor((ahora - inicio) / (1000 * 60 * 60 * 24)));
+      document.getElementById("dias").textContent = diff + " días";
+    }
+    function abrirRegalo(el, mensaje) {Enmanuel Alejandro Diaz Quero, bueno mejor Amorcito papi chulo JAJAJAJ, te amo muchísimo has hecho que mi vida sea mucho mas divertida, todos los dias despierto y lo primero que pienso es en ti guapo.
+  o 
+      el.classList.add("opened");
+      el.textContent = mensaje;
+    }
+    function setTheme(c1, c2) {
+      document.documentElement.style.setProperty("--bg-1", c1);
+      document.documentElement.style.setProperty("--bg-2", c2);
+    }
+    actualizarContador();
+  </script>
+</body>
+</html>
