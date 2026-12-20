@@ -6,34 +6,81 @@
   <title>Para Mí Dulce Amor ❤️</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --pink-panel: #ffe8f0;
-      --pink-border: #d982a3;
-      --ink: #4a2538;
-      --screen: #09080c;
+      --px-panel: #ffeaf2;
+      --px-card: #fff7fa;
+      --px-bar: #ff9ec4;
+      --px-border: #8f3d63;
+      --px-accent: #ff5c9d;
+      --px-highlight: #ffffff;
+      --px-ink: #4d1b33;
+      --px-screen: #140710;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
-      color: var(--ink);
-      background:
-        linear-gradient(rgba(255, 224, 236, 0.72), rgba(244, 184, 208, 0.82)),
-        url("Corazón.jpg") center / cover fixed no-repeat;
+      font-family: "VT323", "Courier New", monospace;
+      font-size: 1.2rem;
+      color: var(--px-ink);
+      background-color: #f7b5d8;
+      background-image:
+        radial-gradient(circle at 15% 18%, rgba(255, 255, 255, 0.72) 0 2px, transparent 3px),
+        radial-gradient(circle at 82% 14%, rgba(255, 240, 179, 0.85) 0 3px, transparent 4px),
+        radial-gradient(circle at 68% 72%, rgba(255, 255, 255, 0.65) 0 2px, transparent 3px),
+        radial-gradient(circle at 24% 84%, rgba(214, 240, 255, 0.75) 0 3px, transparent 4px),
+        linear-gradient(135deg, #ffd1e8 0%, #e7c6ff 38%, #ffc2d9 70%, #ffe6b8 100%);
+      background-size: 160px 160px, 220px 220px, 190px 190px, 240px 240px, 100% 100%;
       padding: 18px 12px 64px;
+      position: relative;
+      overflow-x: hidden;
+      image-rendering: pixelated;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse 65% 38% at 18% 28%, rgba(255, 255, 255, 0.55), transparent 70%),
+        radial-gradient(ellipse 58% 34% at 86% 66%, rgba(194, 227, 255, 0.52), transparent 72%),
+        radial-gradient(ellipse 70% 42% at 50% 105%, rgba(255, 118, 177, 0.36), transparent 70%);
+      animation: auroraDrift 14s ease-in-out infinite alternate;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.22;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(143, 61, 99, 0.16) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0 1px, transparent 1px 28px);
+    }
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+      100% { transform: translate3d(2%, 2%, 0) scale(1.06); }
+    }
+    .pixel-font {
+      font-family: "Press Start 2P", "Courier New", monospace;
+    }
+    .px-box {
+      background: var(--px-panel);
+      border: 4px solid var(--px-border);
+      box-shadow:
+        inset 4px 4px 0 var(--px-highlight),
+        inset -4px -4px 0 #f3a6c8,
+        6px 6px 0 rgba(143, 61, 99, 0.45);
     }
     .hero-top {
       max-width: 860px;
       margin: 0 auto 14px;
-      background: #ffe8f0;
-      border: 3px solid var(--pink-border);
-      border-radius: 16px;
       padding: 16px;
-      box-shadow: 0 10px 26px rgba(90, 26, 56, 0.18);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -42,12 +89,10 @@
     }
     .hero-title {
       margin: 0;
-      font-family: "Press Start 2P", "Courier New", monospace;
-      font-size: clamp(0.95rem, 3.2vw, 1.45rem);
-      line-height: 1.45;
-      color: #b83264;
-      text-shadow: 2px 2px 0 #ffd8e8;
-      letter-spacing: 0.03em;
+      font-size: clamp(0.9rem, 3vw, 1.35rem);
+      line-height: 1.5;
+      color: #c92a6d;
+      text-shadow: 3px 3px 0 #ffd3e6;
     }
     .pixel-actions {
       display: flex;
@@ -57,38 +102,34 @@
     }
     .pixel-btn {
       cursor: pointer;
-      border: 3px solid #7d5b8c;
-      border-radius: 12px;
-      padding: 8px 16px;
-      font-family: "Press Start 2P", "Courier New", monospace;
-      font-weight: 900;
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
+      border: 3px solid var(--px-border);
+      padding: 9px 14px;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      box-shadow: inset 0 3px 0 #dcd0ff, inset 0 -3px 0 #f2b8cf, 0 4px 0 #7d5b8c;
-      transition: transform 0.08s ease;
+      box-shadow:
+        inset 3px 3px 0 #ffeef6,
+        inset -3px -3px 0 #d96b9d,
+        4px 4px 0 var(--px-border);
+      transition: transform 0.06s steps(2);
     }
     .pixel-btn:active {
-      transform: translateY(3px);
-      box-shadow: inset 0 2px 0 #dcd0ff, 0 1px 0 #7d5b8c;
+      transform: translate(3px, 3px);
+      box-shadow: inset 2px 2px 0 #ffeef6, 1px 1px 0 var(--px-border);
     }
     .pixel-btn.menu-btn {
-      background: #ffc6dd;
+      background: #ff9bc4;
       color: #ffffff;
-      text-shadow: 2px 2px 0 #c9779b;
+      text-shadow: 2px 2px 0 var(--px-border);
     }
     .pixel-btn.play-btn {
-      background: linear-gradient(90deg, #b8dcff, #ffc6eb);
-      color: #4b2d6b;
-      text-shadow: 1px 1px 0 #ffffff;
+      background: #ff69a8;
+      color: #fff9fc;
+      text-shadow: 2px 2px 0 #8a2454;
     }
     .menu-drawer {
       display: none;
       max-width: 860px;
       margin: 0 auto 14px;
-      background: #fff4f8;
-      border: 3px solid var(--pink-border);
-      border-radius: 14px;
       padding: 12px;
       gap: 8px;
       flex-wrap: wrap;
@@ -96,21 +137,19 @@
     .menu-drawer.open { display: flex; }
     .menu-drawer a {
       text-decoration: none;
-      color: var(--ink);
-      background: #ffffff;
-      border: 2px solid var(--pink-border);
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-weight: 700;
-      font-size: 0.9rem;
+      color: var(--px-ink);
+      background: var(--px-card);
+      border: 3px solid var(--px-border);
+      box-shadow: 3px 3px 0 var(--px-border);
+      padding: 7px 11px;
+      font-size: 0.65rem;
+    }
+    .menu-drawer a:hover {
+      background: #ffbad6;
     }
     .window {
       max-width: 860px;
       margin: 0 auto;
-      background: var(--pink-panel);
-      border: 3px solid var(--pink-border);
-      border-radius: 16px;
-      box-shadow: 0 14px 36px rgba(90, 26, 56, 0.25);
       overflow: hidden;
     }
     .titlebar {
@@ -118,9 +157,11 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 14px;
-      background: linear-gradient(90deg, #ffbdd4, #ffdce8);
-      border-bottom: 2px solid var(--pink-border);
-      font-weight: 800;
+      background: var(--px-bar);
+      border-bottom: 4px solid var(--px-border);
+      color: #ffffff;
+      text-shadow: 2px 2px 0 var(--px-border);
+      font-size: 0.72rem;
     }
     .win-btns { display: flex; gap: 6px; }
     .win-btns span {
@@ -128,73 +169,94 @@
       height: 24px;
       display: grid;
       place-items: center;
-      border: 2px solid var(--pink-border);
-      background: #fff5f9;
-      border-radius: 4px;
-      font-size: 0.8rem;
+      border: 3px solid var(--px-border);
+      background: #ffd9e8;
+      color: var(--px-border);
+      text-shadow: none;
+      font-size: 0.65rem;
     }
     .layout {
       display: grid;
-      grid-template-columns: 240px 1fr;
+      grid-template-columns: 250px 1fr;
     }
-    @media (max-width: 700px) {
+    @media (max-width: 720px) {
       .layout { grid-template-columns: 1fr; }
     }
     .sidebar {
       padding: 14px;
-      background: #fff2f7;
-      border-right: 2px solid var(--pink-border);
+      background: #ffe1ee;
+      border-right: 4px solid var(--px-border);
       display: grid;
-      gap: 12px;
+      gap: 14px;
       align-content: start;
     }
-    @media (max-width: 700px) {
-      .sidebar { border-right: 0; border-bottom: 2px solid var(--pink-border); }
+    @media (max-width: 720px) {
+      .sidebar { border-right: 0; border-bottom: 4px solid var(--px-border); }
     }
     .mini-box {
-      background: #ffffff;
-      border: 2px solid var(--pink-border);
-      border-radius: 12px;
-      padding: 10px;
+      background: var(--px-card);
+      border: 3px solid var(--px-border);
+      box-shadow: 4px 4px 0 rgba(143, 61, 99, 0.35);
+      padding: 12px 10px;
       text-align: center;
     }
+    .mini-title {
+      display: block;
+      font-size: 0.65rem;
+      line-height: 1.5;
+      color: #b82967;
+    }
+    audio {
+      accent-color: #ff4f97;
+      filter: hue-rotate(-10deg) saturate(1.2);
+    }
     .dias-grande {
-      font-size: 2rem;
-      font-weight: 900;
-      color: #c93b6b;
-      line-height: 1.05;
-      margin-top: 4px;
+      font-size: 1.45rem;
+      color: #d62872;
+      line-height: 1.3;
+      margin-top: 8px;
+      text-shadow: 2px 2px 0 #ffd6e8;
     }
     .hora-circulo {
-      width: 104px;
-      height: 104px;
-      margin: 8px auto 0;
-      border-radius: 50%;
-      border: 2px solid #c93b6b;
-      background: #ffe3ee;
+      width: 118px;
+      height: 118px;
+      margin: 10px auto 0;
+      border: 4px solid var(--px-border);
+      background: #ffb6d5;
+      box-shadow: inset 3px 3px 0 #ffe8f2, 4px 4px 0 var(--px-border);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       font-variant-numeric: tabular-nums;
     }
-    .hora-circulo strong { font-size: 0.95rem; }
-    .hora-circulo small { font-size: 0.65rem; text-transform: uppercase; }
-    .friend-list { display: grid; gap: 6px; }
+    .hora-circulo strong {
+      font-size: 0.72rem;
+      color: #4d1b33;
+    }
+    .hora-circulo small {
+      font-size: 0.55rem;
+      text-transform: uppercase;
+      color: #8f3d63;
+    }
+    .friend-list { display: grid; gap: 8px; }
     .tab-btn {
       width: 100%;
       text-align: left;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 2px solid var(--pink-border);
-      background: #fff7fa;
-      color: var(--ink);
-      font-weight: 700;
+      padding: 9px 10px;
+      border: 3px solid var(--px-border);
+      background: #fff0f6;
+      color: var(--px-ink);
+      font-size: 0.62rem;
+      line-height: 1.4;
       cursor: pointer;
+      box-shadow: 3px 3px 0 var(--px-border);
     }
     .tab-btn.active {
-      background: #ff9ec0;
-      color: #361224;
+      background: var(--px-accent);
+      color: #ffffff;
+      text-shadow: 2px 2px 0 var(--px-border);
     }
     .main {
       padding: 14px;
@@ -202,9 +264,9 @@
       gap: 14px;
     }
     .screen {
-      background: var(--screen);
-      border: 3px solid var(--pink-border);
-      border-radius: 12px;
+      background: var(--px-screen);
+      border: 4px solid var(--px-border);
+      box-shadow: inset 0 0 0 3px #ff85b8, 5px 5px 0 rgba(143, 61, 99, 0.4);
       min-height: 290px;
       display: grid;
       place-items: center;
@@ -214,86 +276,98 @@
     .screen img {
       max-width: 100%;
       max-height: 380px;
-      border-radius: 10px;
+      border: 3px solid #ff9ec7;
       object-fit: contain;
     }
     .screen img.pixel { image-rendering: pixelated; }
     .chat-panel {
-      background: #ffffff;
-      border: 2px solid var(--pink-border);
-      border-radius: 12px;
+      background: var(--px-card);
+      border: 3px solid var(--px-border);
+      box-shadow: 5px 5px 0 rgba(143, 61, 99, 0.35);
       padding: 14px;
       display: grid;
       gap: 12px;
     }
     .bubble {
-      background: #fff0f6;
-      border: 2px solid var(--pink-border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      line-height: 1.55;
+      background: #ffe6f0;
+      border: 3px solid var(--px-border);
+      box-shadow: 3px 3px 0 rgba(143, 61, 99, 0.25);
+      padding: 12px;
+      line-height: 1.35;
+      font-size: 1.25rem;
+    }
+    .bubble-label {
+      display: block;
+      font-size: 0.65rem;
+      color: #b82967;
+      margin-bottom: 6px;
+      line-height: 1.5;
     }
     .gifts {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
     }
     .gift {
-      border: 2px dashed var(--pink-border);
-      background: #fff7fa;
-      color: var(--ink);
-      border-radius: 12px;
-      padding: 10px;
+      border: 3px solid var(--px-border);
+      background: #ffd6e7;
+      color: var(--px-ink);
+      padding: 12px 10px;
+      font-family: "VT323", "Courier New", monospace;
+      font-size: 1.15rem;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 4px 4px 0 var(--px-border);
     }
     .gift.opened {
-      border-style: solid;
-      background: #ffd1e3;
+      background: #ff7ab2;
+      color: #ffffff;
+      text-shadow: 1px 1px 0 var(--px-border);
     }
     .credits {
       max-width: 860px;
       margin: 14px auto 0;
       text-align: center;
-      font-size: 0.78rem;
-      color: #5c2740;
-      background: rgba(255, 244, 248, 0.85);
-      border: 2px solid var(--pink-border);
-      border-radius: 999px;
-      padding: 6px 14px;
+      font-size: 0.62rem;
+      line-height: 1.6;
+      color: #7a234b;
+      padding: 10px 14px;
     }
     .emoji-fall {
       position: fixed;
       top: -10vh;
-      font-size: 1.4rem;
-      user-select: none;
+      font-family: "Press Start 2P", monospace;
+      font-size: 1.2rem;
+      color: #ff4f97;
+      text-shadow: 2px 2px 0 #ffffff;
       pointer-events: none;
       z-index: 9999;
       animation: fall linear forwards;
     }
     @keyframes fall {
-      to { transform: translateY(115vh) rotate(360deg); opacity: 0.2; }
+      to { transform: translateY(115vh) rotate(360deg); opacity: 0.25; }
     }
   </style>
 </head>
 <body>
-  <header class="hero-top">
-    <h1 class="hero-title">Para Mí Dulce Amor</h1>
+  <header class="hero-top px-box">
+    <h1 class="hero-title pixel-font">Para Mí Dulce Amor</h1>
     <div class="pixel-actions">
-      <button type="button" class="pixel-btn menu-btn" onclick="toggleMenu()">MENU</button>
-      <button type="button" class="pixel-btn play-btn" id="btn-play" onclick="togglePlay()">▶ PLAY</button>
+      <button type="button" class="pixel-btn pixel-font menu-btn" onclick="toggleMenu()">MENU</button>
+      <button type="button" class="pixel-btn pixel-font play-btn" id="btn-play" onclick="togglePlay()">▶ PLAY</button>
     </div>
   </header>
 
-  <nav class="menu-drawer" id="menu-drawer" aria-label="Menú rápido">
-    <a href="#sec-musica">🍷 Música</a>
-    <a href="#sec-dias">⏳ Días juntos</a>
-    <a href="#sec-galeria">🖼️ Galería</a>
-    <a href="#sec-mensajes">💌 Mensajes</a>
+  <nav class="menu-drawer px-box" id="menu-drawer" aria-label="Menú rápido">
+    <a href="#sec-musica" class="pixel-font">🍷 Música</a>
+    <a href="#sec-dias" class="pixel-font">⏳ Días</a>
+    <a href="#sec-galeria" class="pixel-font">🖼️ Galería</a>
+    <a href="#sec-mensajes" class="pixel-font">💌 Carta</a>
   </nav>
 
-  <div class="window">
-    <div class="titlebar">
+  <div class="window px-box">
+    <div class="titlebar pixel-font">
       <span>🐾 mishca &amp; Enmanuel</span>
       <div class="win-btns">
         <span>—</span>
@@ -305,26 +379,26 @@
     <div class="layout">
       <aside class="sidebar">
         <div class="mini-box" id="sec-musica">
-          <strong>Somos Como La... 🍷🎶</strong>
-          <audio id="bg-audio" controls loop preload="metadata" style="width:100%; margin-top:8px;">
+          <strong class="mini-title pixel-font">Somos Como La... 🍷🎶</strong>
+          <audio id="bg-audio" controls loop preload="metadata" style="width:100%; margin-top:10px;">
             <source src="Chayanne - Bailando Bachata (Letra).mp3" type="audio/mpeg" />
           </audio>
         </div>
 
         <div class="mini-box" id="sec-dias">
-          <strong>Days together</strong>
-          <div class="dias-grande" id="dias">0 días</div>
+          <strong class="mini-title pixel-font">Days together</strong>
+          <div class="dias-grande pixel-font" id="dias">0 días</div>
           <div class="hora-circulo" aria-label="Tiempo transcurrido en horas, minutos y segundos">
-            <strong id="hora-juntos">00:00:00</strong>
-            <small>en curso</small>
+            <strong class="pixel-font" id="hora-juntos">00:00:00</strong>
+            <small class="pixel-font">en curso</small>
           </div>
         </div>
 
         <div class="mini-box friend-list">
-          <strong>Galería</strong>
-          <button type="button" class="tab-btn active" onclick="verFoto('pixel.png', true, this)">✨ Pixel art</button>
-          <button type="button" class="tab-btn" onclick="verFoto('Rin.jpg', false, this)">💗 Rin</button>
-          <button type="button" class="tab-btn" onclick="verFoto('Dibudibuj.jpg', false, this)">🎨 Dibujo para ti</button>
+          <strong class="mini-title pixel-font">Galería</strong>
+          <button type="button" class="tab-btn pixel-font active" onclick="verFoto('pixel.png', true, this)">✨ Pixel art</button>
+          <button type="button" class="tab-btn pixel-font" onclick="verFoto('Rin.jpg', false, this)">💗 Rin</button>
+          <button type="button" class="tab-btn pixel-font" onclick="verFoto('Dibudibuj.jpg', false, this)">🎨 Dibujo</button>
         </div>
       </aside>
 
@@ -335,12 +409,13 @@
 
         <div class="chat-panel" id="sec-mensajes">
           <div class="bubble">
-            <strong>Postdata to my lover:</strong> Amor, se que no sirvo para esto y me está quedando culero está monda, pero apesar de todo espero que te guste porque lo hice con toda la paciencia que tengo 😽🔪
+            <strong class="bubble-label pixel-font">Postdata to my lover</strong>
+            Amor, se que no sirvo para esto y me está quedando culero está monda, pero apesar de todo espero que te guste porque lo hice con toda la paciencia que tengo 😽🔪
           </div>
 
-          <div>
-            <strong>☆Loquita Quiere decir:</strong>
-            <div class="gifts" style="margin-top:8px;">
+          <div class="bubble">
+            <strong class="bubble-label pixel-font">☆Loquita Quiere decir:</strong>
+            <div class="gifts">
               <button type="button" class="gift" onclick="abrirRegalo(this, 'Enmanuel Alejandro Diaz Quero, Amorcito papi chulo, te amo muchísimo ❤️')">💗🐾 Meow 1</button>
               <button type="button" class="gift" onclick="abrirRegalo(this, 'Te amo')">💗🐾 Meow 2</button>
               <button type="button" class="gift" onclick="abrirRegalo(this, '¿Ya te he dicho que te amo? Te amo x1000')">💗🐾 Meow 3</button>
@@ -360,7 +435,7 @@
     </div>
   </div>
 
-  <footer class="credits">
+  <footer class="credits px-box pixel-font">
     Créditos: Sami. Hecho con mucha paciencia
   </footer>
 
@@ -434,7 +509,7 @@
       el.className = "emoji-fall";
       el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
       el.style.left = Math.random() * 100 + "vw";
-      el.style.fontSize = (Math.random() * 1.2 + 1) + "rem";
+      el.style.fontSize = (Math.random() * 0.8 + 0.9) + "rem";
       el.style.animationDuration = (Math.random() * 3 + 4) + "s";
       document.body.appendChild(el);
       setTimeout(() => el.remove(), 7000);
