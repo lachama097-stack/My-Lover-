@@ -11,18 +11,22 @@
     :root { --px-panel:#ffeaf2; --px-card:#fff7fa; --px-bar:#ff9ec4; --px-border:#8f3d63; --px-accent:#ff5c9d; --px-highlight:#ffffff; --px-ink:#4d1b33; --px-screen:#140710; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    body { margin:0; min-height:100vh; font-family:"VT323",monospace; font-size:1.2rem; color:var(--px-ink); background-color:#f7b5d8; background-image:radial-gradient(circle at 15% 18%,rgba(255,255,255,.72) 0 2px,transparent 3px),radial-gradient(circle at 82% 14%,rgba(255,240,179,.85) 0 3px,transparent 4px),linear-gradient(135deg,#ffd1e8 0%,#e7c6ff 38%,#ffc2d9 70%,#ffe6b8 100%); padding:18px 12px 64px; overflow-x:hidden; image-rendering:pixelated; }
+    body { margin:0; min-height:100vh; font-family:"VT323",monospace; font-size:1.2rem; color:var(--px-ink); background-color:#f9c5de; background-image:linear-gradient(180deg,rgba(255,235,245,.55) 0%,rgba(255,196,225,.35) 58%,rgba(247,163,204,.65) 100%),url("1000037838.jpg"); background-size:cover,cover; background-position:center,center bottom; background-attachment:fixed,fixed; background-repeat:no-repeat,no-repeat; padding:18px 12px 64px; overflow-x:hidden; image-rendering:pixelated; }
     .pixel-font { font-family:"Press Start 2P",monospace; }
     .silk-font { font-family:"Silkscreen",monospace; }
     .cjk-tag { font-family:"Noto Sans SC",sans-serif; background:#fff2f8; color:#b82967; border:2px solid var(--px-border); padding:4px 8px; font-size:.9rem; font-weight:700; }
     .px-box { background:var(--px-panel); border:4px solid var(--px-border); box-shadow:inset 4px 4px 0 var(--px-highlight),inset -4px -4px 0 #f3a6c8,6px 6px 0 rgba(143,61,99,.45); }
     .px-sticker { display:inline-flex; align-items:center; justify-content:center; image-rendering:pixelated; filter:drop-shadow(2px 2px 0 rgba(143,61,99,.35)); }
-    .welcome-overlay { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; padding:20px; background:radial-gradient(circle at 50% 35%,rgba(255,240,247,.97),rgba(244,166,206,.98)); transition:opacity .3s ease,visibility .3s ease; }
+    .welcome-overlay { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; padding:20px; background:linear-gradient(180deg,rgba(255,235,245,.88),rgba(247,178,215,.92)),url("1000037839.jpg") center/cover no-repeat; transition:opacity .3s ease,visibility .3s ease; }
     .welcome-overlay.hidden { opacity:0; visibility:hidden; pointer-events:none; }
-    .welcome-card { width:min(640px,100%); padding:32px 22px; text-align:center; display:grid; gap:18px; justify-items:center; }
+    .welcome-card { width:min(640px,100%); padding:32px 22px; text-align:center; display:grid; gap:18px; justify-items:center; background:rgba(255,242,248,.94); border-color:#ff69a8; box-shadow:inset 0 0 0 3px #ffd6e8,inset -4px -4px 0 #f3a6c8,8px 8px 0 rgba(143,61,99,.45); }
     .welcome-title { margin:0; font-size:clamp(1.8rem,8vw,3.2rem); color:#d62872; text-shadow:4px 4px 0 #fff,7px 7px 0 rgba(143,61,99,.35); }
+    .welcome-confirm { display:none; gap:12px; justify-items:center; width:100%; padding:14px; background:#fff7fa; border:3px dashed var(--px-border); }
+    .welcome-confirm.open { display:grid; }
+    .welcome-confirm-btns { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
     .ready-btn { cursor:pointer; border:4px solid var(--px-border); background:#ff69a8; color:#fff; padding:15px 32px; font-size:1.1rem; text-shadow:3px 3px 0 var(--px-border); box-shadow:inset 4px 4px 0 #ffd6e8,0 7px 0 var(--px-border); }
-    .hero-top,.menu-drawer,.hud-strip,.top-notice,.window,.rating-card,.love-quiz,.credits { max-width:900px; margin:0 auto 14px; }
+    .back-ready-btn { cursor:pointer; border:3px solid var(--px-border); background:#ffe1ee; color:var(--px-ink); padding:11px 18px; font-size:.72rem; box-shadow:3px 3px 0 var(--px-border); }
+    .hero-top,.menu-drawer,.hud-strip,.top-notice,.window,.rating-card,.love-quiz,.finale-card,.credits { max-width:900px; margin:0 auto 14px; }
     .hero-top { padding:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
     .hero-title { margin:0; font-size:clamp(.88rem,3vw,1.3rem); color:#c92a6d; text-shadow:3px 3px 0 #ffd3e6; }
     .pixel-actions,.hud-nav-btns { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
@@ -95,9 +99,8 @@
     .piston-box { background:linear-gradient(180deg,#fff2f8,#ffd6e8); text-align:center; display:grid; gap:6px; justify-items:center; align-content:center; }
     .piston-note { font-family:"Silkscreen",monospace; font-size:.82rem; color:#c92a6d; }
     .poke-box { background:linear-gradient(135deg,#fff0f6,#ffe0ee); display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; text-align:center; }
-    .poke-sticker { width:46px; height:46px; object-fit:contain; image-rendering:pixelated; border:2px solid var(--px-border); background:#fff; padding:3px; }
+    .poke-sticker { width:48px; height:48px; object-fit:contain; image-rendering:pixelated; border:2px solid var(--px-border); background:#fff; padding:3px; }
     .poke-wing { width:48px; height:48px; object-fit:contain; image-rendering:pixelated; border-radius:8px; border:2px solid var(--px-border); background:#140710; }
-    .hotwheels-note { padding:10px 12px; background:#fff2f8; border:2px dashed var(--px-border); color:#6b1d42; font-size:1.15rem; text-align:center; }
     .rating-card { background:#fff0f6; display:grid; gap:10px; }
     .rating-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; background:#ffe2ee; border:2px solid var(--px-border); }
     .rating-label { font-family:"Silkscreen",monospace; font-size:.82rem; color:#d64582; }
@@ -120,6 +123,11 @@
     .love-q-btn { cursor:pointer; border:3px solid var(--px-border); background:#ff69a8; color:#fff; padding:12px 26px; font-size:.85rem; text-shadow:2px 2px 0 var(--px-border); box-shadow:inset 3px 3px 0 #ffd6e8,4px 4px 0 var(--px-border); }
     .love-q-btn:active { transform:translate(2px,2px); }
     .love-q-reply { min-height:34px; font-size:1.45rem; color:#8f1d56; }
+    .finale-card { padding:18px 16px; text-align:center; display:grid; gap:12px; background:linear-gradient(135deg,#fff5f9,#f5e5ff); }
+    .finale-tabs { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+    .finale-tab { cursor:pointer; border:3px solid var(--px-border); background:#fff2f8; color:var(--px-ink); padding:8px 12px; font-size:.58rem; box-shadow:3px 3px 0 var(--px-border); }
+    .finale-tab.active { background:#ff69a8; color:#fff; text-shadow:1px 1px 0 var(--px-border); }
+    .finale-msg { background:#fff7fa; border:3px dashed var(--px-border); padding:12px 14px; font-size:1.32rem; color:#6b1d42; line-height:1.35; }
     .credits { text-align:center; font-size:.62rem; color:#7a234b; padding:10px 14px; }
     .emoji-fall { position:fixed; top:-10vh; font-family:"Press Start 2P",monospace; color:#ff4f97; text-shadow:2px 2px 0 #fff; pointer-events:none; z-index:9999; animation:fall linear forwards; }
     @keyframes fall { to { transform:translateY(115vh) rotate(360deg); opacity:.25; } }
@@ -131,7 +139,14 @@
       <div class="pixel-font" style="color:#ff4f97;">♥ ♥ ♥ ♥ ♥</div>
       <h1 class="welcome-title pixel-font">WELCOME</h1>
       <p class="silk-font" style="margin:0;color:#7a234b;">Para Mi Dulce Amor · Enmanuel</p>
-      <button type="button" class="ready-btn pixel-font" onclick="entrarConReady()">READY</button>
+      <button type="button" class="ready-btn pixel-font" id="btn-ready-ask" onclick="pedirConfirmacionReady()">READY</button>
+      <div class="welcome-confirm" id="welcome-confirm">
+        <div class="silk-font" style="color:#b82967;font-size:.86rem;">¿Seguro? Esto es una bomba de amor sin botón de escape 💣💗</div>
+        <div class="welcome-confirm-btns">
+          <button type="button" class="ready-btn pixel-font" onclick="entrarConReady()">SÍ, DETÓNALA</button>
+          <button type="button" class="back-ready-btn pixel-font" onclick="cancelarReady()">ME ARREPENTÍ</button>
+        </div>
+      </div>
     </div>
   </div>
   <header class="hero-top px-box">
@@ -244,15 +259,13 @@
             <div class="piston-note">Eres mi Copa Pistón</div>
           </div>
           <div class="poke-box">
-            <img src="1000037835.jpg" alt="Love Ball pixel" class="poke-sticker" onerror="this.style.display='none'" />
-            <div><strong>Te atrapé con mi Love Ball, ahora eres mi Pokémon favorito</strong></div>
+            <img src="1000037835.jpg" alt="Pokébola rosa pixel" class="poke-sticker" onerror="this.style.display='none'" />
+            <div><strong>Pokébola rosa activada:</strong> ya eres parte de mi equipo favorito.</div>
             <img src="1000037834.gif" alt="Ala pixel" class="poke-wing" onerror="this.style.display='none'" />
           </div>
         </div>
-        <div class="hotwheels-note">espérame, algún día te regalaré tu hot wheels y no serás espectador amor</div>
         <div class="chat-panel" id="sec-mensajes">
           <div class="bubble">Todo comenzó con un Hola en una app random, pero espero que ese Hola pueda decirlo cara a cara contigo</div>
-          <div class="bubble"><strong class="bubble-label pixel-font">Postdata to my lover</strong>Amor, sé que no sirvo para esto y me está quedando culero está monda, pero apesar de todo espero que te guste porque lo hice con toda la paciencia que tengo 😽🔪</div>
           <div class="bubble">
             <strong class="bubble-label pixel-font">☆Loquita Quiere decir:</strong>
             <div class="gifts">
@@ -287,6 +300,16 @@
     </div>
     <div class="love-q-reply silk-font" id="love-q-reply"></div>
   </section>
+  <section class="finale-card px-box" aria-label="Cierre de temporada">
+    <strong class="bubble-label pixel-font">✦ Cierre de Temporada ✦</strong>
+    <div class="finale-tabs">
+      <button type="button" class="finale-tab pixel-font active" onclick="verCierre(0,this)">🎄 Navidad</button>
+      <button type="button" class="finale-tab pixel-font" onclick="verCierre(1,this)">🥂 Año Nuevo</button>
+      <button type="button" class="finale-tab pixel-font" onclick="verCierre(2,this)">🎓 Graduación</button>
+      <button type="button" class="mini-px-btn pixel-font" onclick="brindarCierre()">✦ BRINDIS</button>
+    </div>
+    <div class="finale-msg" id="finale-msg">Feliz Navidad, amor: que esta noche te abrace bonito y me guarde un chocolate tuyo. 🎄💗</div>
+  </section>
   <footer class="credits px-box pixel-font">Créditos: Sami. Hecho con mucha paciencia</footer>
   <script>
     const FECHA_INICIO="2026-10-24",HORA_INICIO="00:00:00";
@@ -299,6 +322,15 @@
       {src:"Chayanne - Bailando Bachata (Letra).mp3",title:"Bailando Bachata 🍷🎶",artist:"Chayanne",note:"Bachata de domingo para dedicarte 🍷"},
       {src:"Tainy, Anuel AA, Ozuna - Adicto (Official Video).mp3",title:"Adicto 🎧💗",artist:"Tainy, Anuel AA, Ozuna",note:"Sé que es tu canción favorita, espero que te guste"},
       {src:"Romeo Santos - Sobredosis (Letra Lyrics) ft. Ozuna.mp3",title:"Sobredosis ✨🎶",artist:"Romeo Santos ft. Ozuna",note:"La primera canción que te cante en un audio"}
+    ];
+    const cierres=[
+      "Feliz Navidad, amor: que esta noche te abrace bonito y me guarde un chocolate tuyo. 🎄💗",
+      "Feliz Año Nuevo: otro ciclo más queriéndote, y que el que viene nos encuentre de frente. 🥂✨",
+      "¡Felicidades otra vez por graduarte! Ya te lo dije mil veces, pero me sigue dando orgullo presumirte. 🎓🌟"
+    ];
+    const brindisExtra=[
+      "Salud por los tres: Navidad, Año Nuevo y tu título, Enmanuel. 🍷🐾",
+      "Spoiler del próximo año: sigo eligiendo tu nombre en cada deseo. 💫💗"
     ];
     const msnEstados=[
       "escuchando bachata con mi novio 🍷",
@@ -318,11 +350,13 @@
     document.getElementById("px-bow-quiz").innerHTML=PX_BOW;
     document.getElementById("px-cat-days").innerHTML=PX_CAT;
     document.getElementById("px-piston-cup").innerHTML=PX_PISTON;
-    let fotoActual=0,trackActual=0,msnIdx=0,loveLevel=86,piropoIdx=0,siCount=0,loveLines=2;
+    let fotoActual=0,trackActual=0,msnIdx=0,loveLevel=86,piropoIdx=0,siCount=0,loveLines=2,cierreActual=0,brindisIdx=0;
     const audio=document.getElementById("bg-audio"),btnPlay=document.getElementById("btn-play"),npStatus=document.getElementById("np-status"),cdDisc=document.getElementById("cd-disc"),npFill=document.getElementById("np-progress-fill");
     const pad=(n)=>String(n).padStart(2,"0");
     function actualizarContador(){const d=Math.max(0,new Date()-new Date(`${FECHA_INICIO}T${HORA_INICIO}`)),s=Math.floor(d/1000);document.getElementById("dias").textContent=`${Math.floor(s/86400)} días`;document.getElementById("hora-juntos").textContent=`${pad(Math.floor((s%86400)/3600))}:${pad(Math.floor((s%3600)/60))}:${pad(s%60)}`;}
-    function entrarConReady(){document.getElementById("welcome-screen").classList.add("hidden");if(audio)audio.play().catch(()=>{});lluviaCorazones(12);}
+    function pedirConfirmacionReady(){document.getElementById("btn-ready-ask").style.display="none";document.getElementById("welcome-confirm").classList.add("open");lluviaCorazones(6);}
+    function cancelarReady(){document.getElementById("welcome-confirm").classList.remove("open");document.getElementById("btn-ready-ask").style.display="inline-block";}
+    function entrarConReady(){document.getElementById("welcome-screen").classList.add("hidden");if(audio)audio.play().catch(()=>{});lluviaCorazones(22);}
     function toggleMenu(){document.getElementById("menu-drawer").classList.toggle("open");}
     function cerrarMenu(){document.getElementById("menu-drawer").classList.remove("open");}
     function toggleAviso(){document.getElementById("aviso-secreto").classList.toggle("open");}
@@ -341,6 +375,8 @@
     function lluviaCorazones(cantidad=8){for(let i=0;i<cantidad;i++)setTimeout(()=>spawnEmoji("♥"),i*90);}
     function boostLove(){loveLevel=loveLevel>=100?60:Math.min(100,loveLevel+14);document.getElementById("love-bar").style.width=`${loveLevel}%`;}
     function responderSi(){const frase=respuestasSi[siCount%respuestasSi.length];siCount+=1;document.getElementById("love-q-reply").textContent=`${frase} (${siCount}x)`;lluviaCorazones();}
+    function verCierre(idx,btn){cierreActual=idx;document.getElementById("finale-msg").textContent=cierres[idx];document.querySelectorAll(".finale-tab").forEach((b,i)=>b.classList.toggle("active",i===idx));if(btn)lluviaCorazones(4);}
+    function brindarCierre(){const msg=brindisExtra[brindisIdx%brindisExtra.length];brindisIdx+=1;document.getElementById("finale-msg").textContent=msg;lluviaCorazones(7);}
     function abrirRegalo(el,m){el.classList.add("opened");el.textContent=m;const total=document.querySelectorAll(".gift").length,abiertos=document.querySelectorAll(".gift.opened").length;if(total===abiertos)document.getElementById("secret-meow").classList.add("open");}
     function spawnEmoji(txt){const el=document.createElement("div");el.className="emoji-fall";el.textContent=txt||["★","♥","❖","☆","♪"][Math.floor(Math.random()*5)];el.style.left=Math.random()*100+"vw";el.style.fontSize=(Math.random()*.8+.9)+"rem";el.style.animationDuration=(Math.random()*3+4)+"s";document.body.appendChild(el);setTimeout(()=>el.remove(),7000);}
     actualizarContador();setInterval(actualizarContador,1000);
