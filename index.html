@@ -40,6 +40,7 @@
     .cjk-tag { font-family:"Noto Sans SC",sans-serif; background:#fff2f8; color:#b82967; border:2px solid var(--px-border); padding:4px 8px; font-size:.9rem; font-weight:700; }
     .px-box { background:var(--px-panel); border:4px solid var(--px-border); box-shadow:inset 4px 4px 0 var(--px-highlight),inset -4px -4px 0 #f3a6c8,6px 6px 0 rgba(143,61,99,.45); }
     .px-sticker { display:inline-flex; align-items:center; justify-content:center; image-rendering:pixelated; filter:drop-shadow(2px 2px 0 rgba(143,61,99,.35)); }
+    .px-img-icon { width:28px; height:28px; object-fit:contain; image-rendering:pixelated; border:2px solid var(--px-border); border-radius:6px; background:#fff7fa; padding:2px; }
     .welcome-overlay { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; padding:20px; background:linear-gradient(180deg,rgba(255,233,244,.84),rgba(246,169,210,.88)),url("1000037839.jpg") center/cover no-repeat,url("1000037838.jpg") center/cover no-repeat; transition:opacity .3s ease,visibility .3s ease; }
     .welcome-overlay.hidden { opacity:0; visibility:hidden; pointer-events:none; }
     .welcome-card { width:min(640px,100%); padding:32px 22px; text-align:center; display:grid; gap:18px; justify-items:center; background:rgba(255,244,249,.93); border-color:#ff69a8; box-shadow:inset 0 0 0 3px #ffd6e8,inset -4px -4px 0 #f3a6c8,8px 8px 0 rgba(143,61,99,.45); }
@@ -108,6 +109,7 @@
     .screen { position:relative; background:var(--px-screen); border:4px solid var(--px-border); outline:4px dashed #ffb8d9; outline-offset:-9px; min-height:310px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:20px 16px; text-align:center; box-shadow:inset 0 0 0 3px #ff69a8,6px 6px 0 rgba(143,61,99,.35); }
     .screen.deco-frame { background:radial-gradient(circle at top left,rgba(255,158,199,.22),transparent 42%),radial-gradient(circle at bottom right,rgba(231,198,255,.22),transparent 45%),var(--px-screen); border-color:#ff69a8; }
     .frame-ribbon { display:inline-flex; align-items:center; gap:8px; padding:4px 10px; background:#ffeaf2; color:#b82967; border:2px solid var(--px-border); font-size:.58rem; box-shadow:2px 2px 0 #ff9ec4; }
+    .frame-wing { width:34px; height:34px; object-fit:contain; image-rendering:pixelated; border-radius:8px; border:2px solid var(--px-border); background:#140710; }
     .screen img.gallery-photo { max-width:100%; max-height:350px; border:3px solid #ffd6e8; box-shadow:0 0 0 3px #ff5c9d,4px 4px 0 #8f3d63; object-fit:contain; }
     .screen img.pixel { image-rendering:pixelated; }
     .screen-caption { display:none; flex-direction:column; gap:6px; padding:8px 12px; background:rgba(255,234,242,.14); border:2px solid #ff9ec7; border-radius:8px; }
@@ -199,7 +201,7 @@
   </section>
   <section class="top-notice px-box">
     <button type="button" class="notice-trigger pixel-font" onclick="toggleAviso()">
-      <span class="px-sticker" id="px-mail-notice"></span>
+      <img src="75bc74bc3934f331f04b5e63b7cb4b65.gif" alt="Carta pixel" class="px-img-icon" onerror="this.style.display='none'" />
       <span>AVISO · TOCA PARA ABRIR</span>
     </button>
     <div class="notice-secret" id="aviso-secreto">a ti no te van a volver a ver de soltero</div>
@@ -236,7 +238,7 @@
         </div>
         <div class="mini-box cute-days-box" id="sec-dias">
           <div class="cute-badges">
-            <span class="px-sticker" id="px-bow-days"></span>
+            <img src="a40437e33c32ed0c611e1394bd73a50b.jpg" alt="Moño pixel" class="px-img-icon" onerror="this.style.display='none'" />
             <strong class="mini-title pixel-font" style="margin:0;">Days together</strong>
             <span class="px-sticker" id="px-cat-days"></span>
           </div>
@@ -265,7 +267,11 @@
       <main class="main">
         <div class="screen deco-frame" id="sec-galeria">
           <div class="frame-ribbon pixel-font" id="frame-ribbon">✦ ♥ PIXEL FRAME ♥ ✦</div>
-          <img id="visor-foto" src="pixel.png" alt="Galería" class="gallery-photo pixel" />
+          <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;">
+            <img src="e825c51a3240ae47171cbfbdd6d59144.gif" alt="Ala pixel izquierda" class="frame-wing" onerror="this.style.display='none'" />
+            <img id="visor-foto" src="pixel.png" alt="Galería" class="gallery-photo pixel" />
+            <img src="e825c51a3240ae47171cbfbdd6d59144.gif" alt="Ala pixel derecha" class="frame-wing" style="transform:scaleX(-1);" onerror="this.style.display='none'" />
+          </div>
           <div class="screen-caption" id="caption-waguri">
             <span class="caption-main">Tu serás mi rintaro y yo seré tu waguri</span>
             <span class="caption-lord">My Lord &amp; My lady</span>
@@ -282,9 +288,9 @@
             <div class="piston-note">Eres mi Copa Pistón</div>
           </div>
           <div class="poke-box">
-            <img src="1000037835.jpg" alt="Pokébola rosa pixel" class="poke-sticker" onerror="this.style.display='none'" />
+            <img src="1895c7f3e19d19aa3912686c0b9f02e7.jpg" alt="Pokébola rosa pixel" class="poke-sticker" onerror="this.style.display='none'" />
             <div><strong>Pokébola rosa activada:</strong> ya eres parte de mi equipo favorito.</div>
-            <img src="1000037834.gif" alt="Ala pixel" class="poke-wing" onerror="this.style.display='none'" />
+            <img src="e825c51a3240ae47171cbfbdd6d59144.gif" alt="Ala pixel" class="poke-wing" onerror="this.style.display='none'" />
           </div>
         </div>
         <div class="chat-panel" id="sec-mensajes">
@@ -312,9 +318,9 @@
   </section>
   <section class="love-quiz px-box" aria-label="Pregunta final">
     <div class="love-q-header">
-      <span class="px-sticker" id="px-mail-quiz"></span>
+      <img src="75bc74bc3934f331f04b5e63b7cb4b65.gif" alt="Carta animada" class="px-img-icon" onerror="this.style.display='none'" />
       <h2 class="love-q-title pixel-font">¿me amas?</h2>
-      <span class="px-sticker" id="px-bow-quiz"></span>
+      <img src="a40437e33c32ed0c611e1394bd73a50b.jpg" alt="Moño pixel" class="px-img-icon" onerror="this.style.display='none'" />
     </div>
     <div class="love-q-btns">
       <button type="button" class="love-q-btn pixel-font" onclick="responderSi()">SÍ ♥</button>
@@ -332,7 +338,7 @@
     </div>
     <div class="finale-msg" id="finale-msg">Feliz Navidad, amor: que esta noche te abrace bonito y me guarde un chocolate tuyo. 🎄💗</div>
   </section>
-  <footer class="credits px-box pixel-font">Créditos: Para la loca enamorada de Samii. Hecho con mucha paciencia y errores 🌸</footer>
+  <footer class="credits px-box pixel-font">Créditos: Sami. Hecho con mucha paciencia</footer>
   <script>
     const FECHA_INICIO="2026-10-24",HORA_INICIO="00:00:00";
     const fotos=[
@@ -341,18 +347,18 @@
       {src:"IMG_20261129_203616.jpg",pixel:false,caption:false,deco:true,ribbon:"✦ 🎨 SKETCH EDITION 🎨 ✦"}
     ];
     const tracks=[
-      {src:"Chayanne - Bailando Bachata (Letra).mp3",title:"Bailando Bachata 🍷🎶",artist:"Chayanne",note:"Bachata que me dedicaste 🍷"},
-      {src:"Tainy, Anuel AA, Ozuna - Adicto (Official Video).mp3",title:"Adicto 🎧💗",artist:"Tainy, Anuel AA, Ozuna",note:"Sé que es tu canción favorita, espero que te guste escucharlo 😙💗"},
-      {src:"Romeo Santos - Sobredosis (Letra Lyrics) ft. Ozuna.mp3",title:"Sobredosis ✨🎶",artist:"Romeo Santos ft. Ozuna",note:"La primera canción que te cante 🫪🎧"}
+      {src:"Chayanne - Bailando Bachata (Letra).mp3",title:"Bailando Bachata 🍷🎶",artist:"Chayanne",note:"Bachata de domingo para dedicarte 🍷"},
+      {src:"Tainy, Anuel AA, Ozuna - Adicto (Official Video).mp3",title:"Adicto 🎧💗",artist:"Tainy, Anuel AA, Ozuna",note:"Sé que es tu canción favorita, espero que te guste"},
+      {src:"Romeo Santos - Sobredosis (Letra Lyrics) ft. Ozuna.mp3",title:"Sobredosis ✨🎶",artist:"Romeo Santos ft. Ozuna",note:"La primera canción que te cante en un audio"}
     ];
     const cierres=[
       "Feliz Navidad, amor: que esta noche te abrace bonito y me guarde un chocolate tuyo. 🎄💗",
-      "Feliz Año Nuevo 2027: espero que llegue el momento de decirnos Feliz Año Nuevo 2030, pinky promise de los 4 años. 🌸💗",
-      "¡Felicidades otra vez por graduarte! Ya te lo dije mil veces, pero realmente me alegra que hayas cumplido tus metas. 🎓🌟"
+      "Feliz Año Nuevo 2027: espero que llegue el momento de decirnos Feliz Año Nuevo 2030, pinky promise de los 4 años. 🥂💗",
+      "¡Felicidades otra vez por graduarte! Ya te lo dije mil veces, pero me sigue dando orgullo presumirte. 🎓🌟"
     ];
     const brindisExtra=[
       "Brindo por lo bonito que ya somos y por cada abrazo que todavía nos falta, Enmanuel. 🍷💗",
-      "Pinky promise sellada: del 2026 al 2030 y los que sigan. 🐾✨"
+      "Pinky promise sellada: del 2027 al 2030 y los que sigan. 🐾✨"
     ];
     const msnEstados=[
       "escuchando bachata con mi novio 🍷",
@@ -362,14 +368,8 @@
     ];
     const piropos=["Eres mi lugar favorito 💗","Modo enamorada activado ✨","Te amo más que ayer 🐾","Sobredosis de ti 🍷"];
     const respuestasSi=["¡Obvio, ya no tienes escapatoria! 😼💘","¡Confirmado, contrato vitalicio con chocolates! 🍫🐾","Sobredosis de amor activada, ni lo intentes 🍷✨","¡A huevo, ya eres mío para siempre! 💗🔥"];
-    const PX_MAIL=`<svg width="26" height="22" viewBox="0 0 13 11" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="11" height="9" fill="#ffd6e8"/><path fill="#ff69a8" d="M0 1h13v1H0zm0 8h13v1H0zM1 2h1v6H1zm10 0h1v6h-1zM2 3h1v1H2zm1 1h1v1H3zm1 1h1v1H4zm2 1h1v1H6zm1-1h1v1H7zm1-1h1v1H8zm1-1h1v1H9z"/><rect x="5" y="4" width="3" height="2" fill="#ff4f97"/></svg>`;
-    const PX_BOW=`<svg width="26" height="22" viewBox="0 0 13 11" xmlns="http://www.w3.org/2000/svg"><path fill="#ff69a8" d="M1 2h3v2H1zm8 0h3v2H9zM2 4h3v2H2zm6 0h3v2H8zM5 3h3v4H5zM3 7h2v3H3zm5 0h2v3H8z"/><rect x="5" y="4" width="3" height="2" fill="#fff7fa"/></svg>`;
     const PX_CAT=`<svg width="26" height="22" viewBox="0 0 13 11" xmlns="http://www.w3.org/2000/svg"><path fill="#ff69a8" d="M2 1h2v2H2zm7 0h2v2H9zM1 3h11v5H1zm2 5h2v2H3zm5 0h2v2H8z"/><rect x="3" y="5" width="2" height="1" fill="#4d1b33"/><rect x="8" y="5" width="2" height="1" fill="#4d1b33"/><rect x="6" y="6" width="1" height="1" fill="#ff4f97"/></svg>`;
     const PX_PISTON=`<svg width="56" height="56" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg"><path fill="#ff69a8" d="M2 1h10v2h-1v2h-1v1H8v2h1v1h2v2H3v-2h2V9h1V6H4V5H3V3H2z"/><path fill="#ffd6e8" d="M3 2h8v1H4v2h6V4h1v1H9v1H5V5H4V3H3zM5 10h4v1H5z"/><rect x="6" y="6" width="2" height="3" fill="#fff7fa"/></svg>`;
-    document.getElementById("px-mail-notice").innerHTML=PX_MAIL;
-    document.getElementById("px-mail-quiz").innerHTML=PX_MAIL;
-    document.getElementById("px-bow-days").innerHTML=PX_BOW;
-    document.getElementById("px-bow-quiz").innerHTML=PX_BOW;
     document.getElementById("px-cat-days").innerHTML=PX_CAT;
     document.getElementById("px-piston-cup").innerHTML=PX_PISTON;
     let fotoActual=0,trackActual=0,msnIdx=0,loveLevel=86,piropoIdx=0,siCount=0,loveLines=2,cierreActual=0,brindisIdx=0;
