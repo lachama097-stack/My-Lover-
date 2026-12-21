@@ -45,7 +45,7 @@
     .welcome-confirm-btns { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
     .ready-btn { cursor:pointer; border:4px solid var(--px-border); background:linear-gradient(180deg,#ff7eb6,#ff4f97); color:#fff; padding:14px 32px; font-size:1.05rem; text-shadow:3px 3px 0 var(--px-border); box-shadow:inset 4px 4px 0 #ffd6e8,0 7px 0 var(--px-border); }
     .back-ready-btn { cursor:pointer; border:3px solid var(--px-border); background:#ffe1ee; color:var(--px-ink); padding:11px 18px; font-size:.72rem; box-shadow:3px 3px 0 var(--px-border); }
-    .hero-top,.menu-drawer,.hud-strip,.top-notice,.window,.arcade-card,.rating-card,.love-quiz,.finale-card,.credits { max-width:900px; margin:0 auto 14px; }
+    .hero-top,.menu-drawer,.hud-strip,.top-notice,.window,.rating-card,.love-quiz,.finale-card,.credits { max-width:900px; margin:0 auto 14px; }
     .hero-top { padding:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
     .hero-title { margin:0; font-size:clamp(.88rem,3vw,1.3rem); color:#c92a6d; text-shadow:3px 3px 0 #ffd3e6; }
     .pixel-actions,.hud-nav-btns { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
@@ -72,7 +72,7 @@
     .winamp-bars { display:grid; grid-template-columns:repeat(12,1fr); gap:2px; align-items:end; height:22px; margin-top:4px; }
     .winamp-bars i { display:block; height:20%; background:linear-gradient(180deg,#ff5c9d,#ffc2de); border:1px solid #8f3d63; transition:height .18s ease; }
   </style>
-</head>
+</head> 
   <style>
     .window { overflow:hidden; }
     .titlebar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:10px 14px; background:var(--px-bar); border-bottom:4px solid var(--px-border); color:#fff; text-shadow:2px 2px 0 var(--px-border); font-size:.7rem; }
@@ -87,8 +87,7 @@
     @media (max-width:760px) { .layout { grid-template-columns:1fr; } }
     .sidebar { padding:14px; background:#ffe1ee; border-right:4px solid var(--px-border); display:grid; gap:14px; align-content:start; }
     @media (max-width:760px) { .sidebar { border-right:0; border-bottom:4px solid var(--px-border); } }
-    .mini-box,.chat-panel { background:var(--px-card); border:3px solid var(--px-border); box-shadow:4px 4px 0 rgba(143,61,99,.35); padding:12px; }
-    .mini-box { text-align:center; }
+    .mini-box { background:var(--px-card); border:3px solid var(--px-border); box-shadow:4px 4px 0 rgba(143,61,99,.35); padding:12px; text-align:center; }
     .cute-days-box { background:linear-gradient(180deg,#fff3f8,#ffe1ee); }
     .cute-badges { display:flex; justify-content:center; align-items:center; gap:8px; margin-bottom:4px; }
     .mini-title,.bubble-label { display:block; font-size:.62rem; line-height:1.5; color:#b82967; margin-bottom:6px; }
@@ -150,8 +149,7 @@
     .pet-speech { text-align:left; font-size:1rem; color:#6b1d42; line-height:1.15; }
     .pet-speech strong { display:block; font-family:"Silkscreen",monospace; font-size:.7rem; color:#b82967; }
     .split-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
-    .bubble,.wish-bubble,.rating-card,.piston-box,.secret-meow { border:3px solid var(--px-border); box-shadow:3px 3px 0 rgba(143,61,99,.25); padding:12px; line-height:1.35; font-size:1.25rem; }
-    .bubble { background:#ffe6f0; }
+    .wish-bubble,.rating-card,.piston-box { border:3px solid var(--px-border); box-shadow:3px 3px 0 rgba(143,61,99,.25); padding:12px; line-height:1.35; font-size:1.25rem; }
     .wish-bubble { background:linear-gradient(135deg,#ffd8ea,#f5e2ff); text-align:center; color:#7a1d4b; }
     .wish-bubble.is-interactive { cursor:pointer; transition:transform .15s ease,background .2s ease; }
     .wish-bubble.is-interactive:active { transform:scale(.98); }
@@ -166,33 +164,26 @@
     .poke-copy { display:grid; gap:4px; max-width:250px; }
     .poke-copy strong { color:#b82967; font-family:"Silkscreen",monospace; font-size:.82rem; }
     .poke-wing { width:56px; height:56px; object-fit:contain; border-radius:10px; border:2px solid var(--px-border); background:#140710; }
-    .gifts { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; margin-top:8px; }
-    .gift { cursor:pointer; border:3px solid var(--px-border); background:#ffd6e7; color:var(--px-ink); padding:12px 10px; font-family:"VT323",monospace; font-size:1.15rem; font-weight:700; box-shadow:4px 4px 0 var(--px-border); }
-    .gift.opened { background:#ff7ab2; color:#fff; }
-    .secret-meow { display:none; background:linear-gradient(135deg,#ffe2f0,#f4dcff); color:#8f1d56; text-align:center; margin-top:10px; }
-    .secret-meow.open { display:block; }
-    .samii-unlock-box { margin-top:12px; background:#fff7fa; border:4px solid var(--px-border); outline:3px solid #ff9ed2; padding:16px; display:none; gap:14px; justify-items:center; text-align:center; }
-    .samii-unlock-box.open { display:grid; grid-template-columns:1fr; }
-    .samii-portrait {
-      position:relative; overflow:hidden; width:min(100%,300px); height:270px; display:grid; place-items:center;
-      background-color:#ffffff;
-      background-image:
-        radial-gradient(circle at 22px 20px, #ffc2df 0 4px, transparent 5px),
-        radial-gradient(circle at 14px 14px, #ffc2df 0 2px, transparent 3px),
-        radial-gradient(circle at 30px 14px, #ffc2df 0 2px, transparent 3px),
-        radial-gradient(circle at 268px 236px, #e3c8ff 0 4px, transparent 5px),
-        radial-gradient(circle at 260px 230px, #e3c8ff 0 2px, transparent 3px),
-        radial-gradient(circle at 276px 230px, #e3c8ff 0 2px, transparent 3px);
-      background-repeat:no-repeat;
-      border:3px solid var(--px-border); padding:10px; border-radius:10px;
-    }
-    .samii-img { width:224px; height:242px; object-fit:contain; image-rendering:pixelated; display:block; }
-    .samii-stats { display:grid; gap:6px; justify-items:center; width:100%; color:#5c1738; font-family:"Silkscreen",monospace; font-size:.76rem; }
-    .samii-badge { display:inline-block; background:#ff4f97; color:#fff; border:2px solid var(--px-border); padding:4px 10px; font-family:"Press Start 2P",monospace; font-size:.58rem; }
-    .samii-meter { width:min(340px,100%); height:10px; background:#fff; border:2px solid var(--px-border); }
-    .samii-meter > i { display:block; height:100%; background:linear-gradient(90deg,#ff69a8,#ff9ed2); }
+    .rating-card,.love-quiz,.finale-card { padding:18px 16px; text-align:center; display:grid; gap:12px; }
+    .rating-row { display:flex; justify-content:space-between; align-items:center; background:#fff7fa; border:2px solid var(--px-border); padding:8px 12px; font-size:1.3rem; }
+    .rating-stars { color:#ff4f97; font-family:"Press Start 2P",monospace; font-size:.75rem; }
+    .love-quiz { background:linear-gradient(180deg,#fff3f8,#ffe2ef); }
+    .love-q-header { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
+    .love-q-title { margin:0; font-size:clamp(.95rem,3vw,1.35rem); color:#c92a6d; }
+    .love-q-btns { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+    .love-q-btn { cursor:pointer; border:3px solid var(--px-border); background:#ff69a8; color:#fff; padding:12px 26px; font-size:.85rem; text-shadow:2px 2px 0 var(--px-border); box-shadow:inset 3px 3px 0 #ffd6e8,4px 4px 0 var(--px-border); }
+    .love-q-reply { min-height:34px; font-size:1.45rem; color:#8f1d56; }
+    .finale-card { background:linear-gradient(135deg,#fff5f9,#ffe6f2); }
+    .finale-tabs { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+    .finale-tab { cursor:pointer; border:3px solid var(--px-border); background:#fff2f8; color:var(--px-ink); padding:8px 12px; font-size:.58rem; box-shadow:3px 3px 0 var(--px-border); }
+    .finale-tab.active { background:#ff69a8; color:#fff; }
+    .finale-msg { background:#fff7fa; border:3px dashed var(--px-border); padding:12px 14px; font-size:1.32rem; color:#6b1d42; }
+    .credits { text-align:center; font-size:.62rem; color:#7a234b; padding:12px 14px; line-height:1.8; }
+    .emoji-fall { position:fixed; top:-10vh; pointer-events:none; z-index:9999; animation:fall linear forwards; }
+    @keyframes fall { 0% { transform:translateY(0) rotate(0); opacity:1; } 100% { transform:translateY(115vh) rotate(360deg); opacity:.15; } }
   </style>
 </head>
+  
 <body class="welcome-lock">
   <div class="welcome-overlay" id="welcome-screen">
     <div class="welcome-card px-box">
@@ -223,8 +214,6 @@
     <a href="#sec-musica" class="pixel-font" onclick="cerrarMenu()">🍷 Música</a>
     <a href="#sec-dias" class="pixel-font" onclick="cerrarMenu()">⏳ Días</a>
     <a href="#sec-galeria" class="pixel-font" onclick="cerrarMenu()">🖼️ Galería</a>
-    <a href="#sec-arcade" class="pixel-font" onclick="cerrarMenu()">🐾 Enmanuel</a>
-    <a href="#sec-mensajes" class="pixel-font" onclick="cerrarMenu()">💌 Carta</a>
   </nav>
   <section class="hud-strip px-box">
     <div>
@@ -357,100 +346,9 @@
             <img src="e825c51a3240ae47171cbfbdd6d59144.gif" alt="Ala pixel" class="poke-wing" onerror="this.style.display='none'" />
           </div>
         </div>
-        <div class="chat-panel" id="sec-mensajes">
-          <div class="bubble">
-            <strong class="bubble-label pixel-font">☆Loquita Quiere decir:</strong>
-            <div class="gifts">
-              <button type="button" class="gift" onclick="abrirRegalo(this,'Enmanuel, amorcito, papi chulo, te amo muchísimo')">Meow 1</button>
-              <button type="button" class="gift" onclick="abrirRegalo(this,'Si me das un chocolate te doy dos besos y un abrazo extra')">Meow 2</button>
-              <button type="button" class="gift" onclick="abrirRegalo(this,'¿Ya te he dicho que te amo? Te amo x1000')">Meow 3</button>
-              <button type="button" class="gift" id="btn-samii-gift" onclick="desbloquearSamii()">Regalito sorpresa</button>
-            </div>
-            <div class="samii-unlock-box" id="samii-unlock-box">
-              <span class="samii-badge">DESBLOQUEADA</span>
-              <div class="samii-portrait" id="samii-portrait-svg">
-                <img src="IMG_SEGMENT_20261221_192327.png" alt="Samii desbloqueada" class="samii-img" onerror="this.style.display='none'" />
-              </div>
-              <div class="samii-stats">
-                <strong>SAMII · LV. 99</strong>
-                <div>HP ♡♡♡♡♡♡ 999/999</div>
-                <div>CHARM 500 · LOVE MAX</div>
-                <div class="samii-meter"><i style="width:100%"></i></div>
-                <div style="color:#7a1d4b;font-family:'VT323',monospace;font-size:1.25rem;">Compañera oficial de por vida · Habilidad especial: molestarlo.</div>
-              </div>
-            </div>
-            <div class="secret-meow" id="secret-meow">
-              <strong class="bubble-label pixel-font">★ Mensaje secreto desbloqueado ★</strong>
-              Ya abriste los 3 Meow: oficialmente tienes pase VIP a mis besos, chocolates y noches de Cars. 🐾💗
-            </div>
-          </div>
-          <div class="bubble">Desde que te conocí, mi vida es más alegre y bonita; sonrío a la pantalla como una loquita y me pregunto ¿por qué? Es porque conocí a un chico dulce. Cada día pienso en ese chico tan tierno antes de dormir y al despertar. Quiero conocer sus gustos, aprender de sus hobbies, escucharlo y apoyarlo en lo que sea aunque no entienda ni monda. Quiero estar ahí para él, por y para siempre. 💕 Y el chico dulce del que me enamore se llama Enmanuel Díaz. 🌟</div>
-        </div>
       </main>
     </div>
   </div>
-  <style>
-    .arcade-card { padding:16px; display:grid; gap:12px; background:linear-gradient(180deg,#fff3f8,#ffe1ee); }
-    .duo-hud { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:.6rem; color:#b82967; align-items:center; }
-    .duo-stage {
-      position:relative; min-height:220px; border:4px solid var(--px-border); border-radius:12px;
-      background:linear-gradient(180deg,#fff8fc 0%,#ffe6f2 68%,#ffd1e8 100%);
-      box-shadow:inset 0 0 0 3px #fff,5px 5px 0 rgba(143,61,99,.32);
-      padding:26px 14px 16px; display:grid; gap:12px; justify-items:center; align-content:end; overflow:hidden;
-    }
-    .duo-walker {
-      position:relative; display:inline-flex; align-items:flex-end; justify-content:center; gap:16px;
-      animation:duoMove 5.2s ease-in-out infinite alternate;
-    }
-    .duo-walker.paused { animation:none; }
-    @keyframes duoMove {
-      0% { transform:translateX(-48px); }
-      50% { transform:translateX(0); }
-      100% { transform:translateX(48px); }
-    }
-    .idle-bubble {
-      position:absolute; top:-44px; left:50%; transform:translateX(-50%);
-      white-space:nowrap; padding:5px 11px; background:#fff; color:#6b1d42;
-      border:3px solid var(--px-border); border-radius:12px; font-size:1.15rem;
-      box-shadow:3px 3px 0 rgba(143,61,99,.25); opacity:0; transition:opacity .25s ease; z-index:5; pointer-events:none;
-    }
-    .idle-bubble.show { opacity:1; }
-    .boyfriend-img { width:116px; height:132px; object-fit:contain; image-rendering:pixelated; cursor:pointer; display:block; }
-    .duo-speech { background:#fff7fa; border:3px solid var(--px-border); border-radius:10px; padding:6px 12px; font-size:1.15rem; color:#7a1d4b; text-align:center; width:100%; }
-  </style>
-  <section class="arcade-card px-box" id="sec-arcade">
-    <div class="duo-hud pixel-font">
-      <span>🐾 ENMANUEL &amp; MICHI</span>
-      <button type="button" class="mini-px-btn pixel-font" onclick="togglePersonajeWalk()">⏸/▶</button>
-    </div>
-    <div class="duo-stage">
-      <div class="duo-walker" id="room-char">
-        <div class="idle-bubble show" id="room-idle-bubble">Quiero pan y cola</div>
-        <img src="IMG_SEGMENT_20261221_215012.png" alt="Enmanuel pixel" class="boyfriend-img" onclick="hablarPersonaje()" onerror="this.style.display='none'" />
-        <span class="px-sticker" id="room-cat" onclick="mimarCuarto()" style="cursor:pointer;"></span>
-      </div>
-      <div class="duo-speech" id="room-speech">Toca a Enmanuel o al gatito para cambiar el globo</div>
-    </div>
-  </section>
-  <style>
-    .rating-card,.love-quiz,.finale-card { padding:18px 16px; text-align:center; display:grid; gap:12px; }
-    .rating-row { display:flex; justify-content:space-between; align-items:center; background:#fff7fa; border:2px solid var(--px-border); padding:8px 12px; font-size:1.3rem; }
-    .rating-stars { color:#ff4f97; font-family:"Press Start 2P",monospace; font-size:.75rem; }
-    .love-quiz { background:linear-gradient(180deg,#fff3f8,#ffe2ef); }
-    .love-q-header { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
-    .love-q-title { margin:0; font-size:clamp(.95rem,3vw,1.35rem); color:#c92a6d; }
-    .love-q-btns { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
-    .love-q-btn { cursor:pointer; border:3px solid var(--px-border); background:#ff69a8; color:#fff; padding:12px 26px; font-size:.85rem; text-shadow:2px 2px 0 var(--px-border); box-shadow:inset 3px 3px 0 #ffd6e8,4px 4px 0 var(--px-border); }
-    .love-q-reply { min-height:34px; font-size:1.45rem; color:#8f1d56; }
-    .finale-card { background:linear-gradient(135deg,#fff5f9,#ffe6f2); }
-    .finale-tabs { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
-    .finale-tab { cursor:pointer; border:3px solid var(--px-border); background:#fff2f8; color:var(--px-ink); padding:8px 12px; font-size:.58rem; box-shadow:3px 3px 0 var(--px-border); }
-    .finale-tab.active { background:#ff69a8; color:#fff; }
-    .finale-msg { background:#fff7fa; border:3px dashed var(--px-border); padding:12px 14px; font-size:1.32rem; color:#6b1d42; }
-    .credits { text-align:center; font-size:.62rem; color:#7a234b; padding:12px 14px; line-height:1.8; }
-    .emoji-fall { position:fixed; top:-10vh; pointer-events:none; z-index:9999; animation:fall linear forwards; }
-    @keyframes fall { 0% { transform:translateY(0) rotate(0); opacity:1; } 100% { transform:translateY(115vh) rotate(360deg); opacity:.15; } }
-  </style>
   <section class="rating-card px-box">
     <strong class="bubble-label pixel-font">★ Review Oficial ★</strong>
     <div class="rating-row"><span class="rating-label">my boyfriend:</span><span class="rating-stars">★★★★★</span></div>
@@ -491,8 +389,6 @@
     const piropos=["Eres mi lugar favorito 💗","Modo enamorada activado ✨","Te amo más que ayer 🐾","Sobredosis de ti 🍷"];
     const respuestasSi=["¡Obvio, ya no tienes escapatoria! 😼💘","¡Confirmado, contrato vitalicio con chocolates! 🍫🐾","Sobredosis de amor activada, ni lo intentes 🍷✨","¡A huevo, ya eres mío para siempre! 💗🔥"];
     const petReactions=[{mood:"Bachata Mode",line:"Moviendo la colita con Chayanne",cls:"is-vibe"},{mood:"Adicto Mode",line:"Subiendo el volumen a su favorita",cls:"is-hyped"},{mood:"Sobredosis",line:"Derretida cantando contigo",cls:"is-dancing"}];
-    const frasesPersonaje=["Quiero pan y cola","Plato típico","¿Ya te traje tu chocolate?","Sube el volumen a Sobredosis"];
-    const idleFrases=["Quiero pan y cola","Plato típico","Miau","¿Y los chocolates?"];
     const PX_PAW=`<svg width="20" height="18" viewBox="0 0 10 9" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2" width="2" height="2" fill="#ff5ca8"/><rect x="4" y="1" width="2" height="2" fill="#ff5ca8"/><rect x="7" y="2" width="2" height="2" fill="#ff5ca8"/><path fill="#ff78b8" d="M2 5h6v3H2z"/><rect x="3" y="4" width="4" height="1" fill="#ff78b8"/></svg>`;
     const PX_HEART=`<svg width="24" height="22" viewBox="0 0 12 11" xmlns="http://www.w3.org/2000/svg"><path fill="#ff4f97" d="M1 2h3v1h1V2h3v1h1v3H8v1H7v1H6v1H5V8H4V7H3V6H1z"/><rect x="2" y="3" width="1" height="1" fill="#fff"/></svg>`;
     const PX_POKE=`<svg width="28" height="28" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg"><path fill="#ff69a8" d="M3 2h8v4H3z"/><path fill="#fff7fa" d="M3 8h8v4H3z"/><rect x="1" y="6" width="12" height="2" fill="#5d356b"/><rect x="5" y="5" width="4" height="4" fill="#fff"/><rect x="6" y="6" width="2" height="2" fill="#ff4f97"/></svg>`;
@@ -504,9 +400,7 @@
     document.getElementById("px-cat-days").innerHTML=PX_CAT;
     document.getElementById("px-piston-cup").innerHTML=PX_PISTON;
     document.getElementById("poke-badge-svg").innerHTML=PX_POKE;
-    const roomCatEl=document.getElementById("room-cat");if(roomCatEl)roomCatEl.innerHTML=PX_CAT;
-    const roomCharEl=document.getElementById("room-char");
-    let fotoActual=0,trackActual=0,msnIdx=0,loveLevel=86,piropoIdx=0,siCount=0,loveLines=2,cierreActual=0,brindisIdx=0,xpTotal=0,charIdx=0,idleIdx=0,ultimaInteraccionChar=Date.now(),audioCtxWelcome=null,welcomeLoopTimer=null,welcomeLoopStep=0,pizzaLista=false;
+    let fotoActual=0,trackActual=0,msnIdx=0,loveLevel=86,piropoIdx=0,siCount=0,loveLines=2,cierreActual=0,brindisIdx=0,xpTotal=0,audioCtxWelcome=null,welcomeLoopTimer=null,welcomeLoopStep=0,pizzaLista=false;
     const audio=document.getElementById("bg-audio"),btnPlay=document.getElementById("btn-play"),npStatus=document.getElementById("np-status"),cdDisc=document.getElementById("cd-disc"),npFill=document.getElementById("np-progress-fill");
     const pad=(n)=>String(n).padStart(2,"0");
     function ensureWelcomeCtx(){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return null;if(!audioCtxWelcome)audioCtxWelcome=new Ctx();if(audioCtxWelcome.state==="suspended")audioCtxWelcome.resume().catch(()=>{});return audioCtxWelcome;}
@@ -514,8 +408,6 @@
     function iniciarLoopWelcome(){const ov=document.getElementById("welcome-screen");if(!ov||ov.classList.contains("hidden")||welcomeLoopTimer)return;ensureWelcomeCtx();const seq=[523.25,659.25,783.99,659.25,587.33,783.99,659.25,0];welcomeLoopTimer=setInterval(()=>{const cur=document.getElementById("welcome-screen");if(!cur||cur.classList.contains("hidden")){clearInterval(welcomeLoopTimer);welcomeLoopTimer=null;return;}const f=seq[welcomeLoopStep++%seq.length];if(!f)return;const ctx=ensureWelcomeCtx();if(!ctx)return;const now=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(.0008,now);g.gain.exponentialRampToValueAtTime(.022,now+.03);g.gain.exponentialRampToValueAtTime(.0001,now+.42);o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+.45);},620);}
     function animarEcualizadorWinamp(){const bars=document.querySelectorAll(".winamp-bars i");if(!bars.length)return;const playing=audio&&!audio.paused;bars.forEach((bar,i)=>{bar.style.height=playing?`${22+((Math.sin(Date.now()/160+i*1.1)+1)*38)}%`:"18%";});}
     ["pointerdown","keydown","touchstart"].forEach(ev=>window.addEventListener(ev,iniciarLoopWelcome,{once:true,passive:true}));
-  </script>
-  <script>
     function sumarXp(pts=10){xpTotal+=pts;const el=document.getElementById("xp-hud");if(el)el.textContent=`XP ${xpTotal}`;}
     function actualizarContador(){const ahora=new Date(),inicio=new Date(`${FECHA_INICIO}T${HORA_INICIO}`),diff=Math.max(0,ahora-inicio),s=Math.floor(diff/1000);document.getElementById("dias").textContent=`${Math.floor(s/86400)} días`;document.getElementById("hora-juntos").textContent=`${pad(ahora.getHours())}:${pad(ahora.getMinutes())}:${pad(ahora.getSeconds())}`;}
     function abrirInicio(){const o=document.getElementById("welcome-screen"),c=document.getElementById("welcome-confirm"),b=document.getElementById("btn-ready-ask");if(c)c.classList.remove("open");if(b)b.style.display="inline-block";if(o){o.scrollTop=0;o.classList.remove("hidden");}document.body.classList.add("welcome-lock");playWelcomeTone("ask");iniciarLoopWelcome();}
@@ -530,7 +422,7 @@
     function toggleDeseoPizza(){pizzaLista=!pizzaLista;const box=document.getElementById("wish-pizza"),status=document.getElementById("wish-pizza-status");if(box)box.classList.toggle("done",pizzaLista);if(status)status.textContent=pizzaLista?"¡Anotado! Masa, queso y besos listos 🍕💗":"Toca para marcar como cumplido 🍕";lluviaCorazones(5);sumarXp(8);}
     function cambiarMsn(){msnIdx=(msnIdx+1)%msnEstados.length;document.getElementById("msn-status").textContent=msnEstados[msnIdx];sumarXp(5);}
     function actualizarMascotaMusica(){const pet=document.getElementById("pet-react"),moodEl=document.getElementById("pet-mood"),lineEl=document.getElementById("pet-line");if(!pet||!moodEl||!lineEl)return;pet.innerHTML=PX_CAT;pet.classList.remove("is-paused","is-dancing","is-vibe","is-hyped");if(!audio||audio.paused){pet.classList.add("is-paused");moodEl.textContent="Zzz · Pausada";lineEl.textContent="Dale PLAY para que baile";return;}const r=petReactions[trackActual%petReactions.length];pet.classList.add(r.cls);moodEl.textContent=r.mood;lineEl.textContent=r.line;}
-    function mimarMascota(){lluviaCorazones(5);sumarXp(5);const lineEl=document.getElementById("pet-line");if(lineEl)lineEl.textContent=audio&&!audio.paused?"¡Miau! Esta canción es para Enmanuel":"¡Miau! Pon bachata y te sigo";mostrarGloboInactivo("Plato típico");}
+    function mimarMascota(){lluviaCorazones(5);sumarXp(5);const lineEl=document.getElementById("pet-line");if(lineEl)lineEl.textContent=audio&&!audio.paused?"¡Miau! Esta canción es para Enmanuel":"¡Miau! Pon bachata y te sigo";}
     function syncAudioUI(){if(!audio)return;const p=audio.paused;if(btnPlay)btnPlay.textContent=p?"▶ PLAY":"❚❚ PAUSE";if(npStatus)npStatus.textContent=p?"PAUSED":"PLAYING";if(cdDisc)cdDisc.classList.toggle("spinning",!p);actualizarMascotaMusica();}
     function cargarTrack(idx,autoPlay=false){trackActual=(idx+tracks.length)%tracks.length;const t=tracks[trackActual];document.getElementById("np-track-num").textContent=`♫ ${trackActual+1} / ${tracks.length}`;document.getElementById("np-title").textContent=t.title;document.getElementById("np-artist").textContent=t.artist;document.getElementById("np-note").textContent=t.note;if(npFill)npFill.style.width="0%";if(audio){audio.src=t.src;audio.load();if(autoPlay)audio.play().catch(()=>{});syncAudioUI();}}
     function prevTrack(){cargarTrack(trackActual-1,!audio?.paused);}
@@ -545,16 +437,10 @@
     function responderSi(){const frase=respuestasSi[siCount%respuestasSi.length];siCount+=1;document.getElementById("love-q-reply").textContent=`${frase} (${siCount}x)`;lluviaCorazones();sumarXp(15);}
     function verCierre(idx,btn){cierreActual=idx;document.getElementById("finale-msg").textContent=cierres[idx];document.querySelectorAll(".finale-tab").forEach((b,i)=>b.classList.toggle("active",i===idx));if(btn)lluviaCorazones(4);}
     function brindarCierre(){const msg=brindisExtra[brindisIdx%brindisExtra.length];brindisIdx+=1;document.getElementById("finale-msg").textContent=msg;lluviaCorazones(7);sumarXp(10);}
-    function abrirRegalo(el,m){el.classList.add("opened");el.textContent=m;sumarXp(15);const gifts=document.querySelectorAll(".gift:not(#btn-samii-gift)"),abiertos=[...gifts].filter(g=>g.classList.contains("opened")).length;if(gifts.length===abiertos)document.getElementById("secret-meow").classList.add("open");}
-    function desbloquearSamii(){const box=document.getElementById("samii-unlock-box"),btn=document.getElementById("btn-samii-gift");if(box)box.classList.add("open");if(btn){btn.classList.add("opened");btn.textContent="Sorpresa abierta 🎁";}playWelcomeTone("enter");lluviaCorazones(10);sumarXp(30);}
     function spawnEmoji(svgHtml){const el=document.createElement("div");el.className="emoji-fall";el.innerHTML=svgHtml;el.style.left=Math.random()*94+"vw";el.style.animationDuration=(Math.random()*3+4)+"s";document.body.appendChild(el);setTimeout(()=>el.remove(),7000);}
-    function mostrarGloboInactivo(texto){const b=document.getElementById("room-idle-bubble"),s=document.getElementById("room-speech");if(b){b.textContent=texto;b.classList.add("show");}if(s)s.textContent=texto;}
-    function hablarPersonaje(){ultimaInteraccionChar=Date.now();const msg=frasesPersonaje[charIdx%frasesPersonaje.length];mostrarGloboInactivo(msg);charIdx+=1;lluviaCorazones(4);sumarXp(5);}
-    function mimarCuarto(){mostrarGloboInactivo("Plato típico");lluviaCorazones(5);sumarXp(6);}
-    function togglePersonajeWalk(){if(roomCharEl)roomCharEl.classList.toggle("paused");}
-    setInterval(()=>{const msg=idleFrases[idleIdx%idleFrases.length];mostrarGloboInactivo(msg);idleIdx+=1;},4500);
     setInterval(animarEcualizadorWinamp,180);
     actualizarContador();actualizarMascotaMusica();setInterval(actualizarContador,1000);
   </script>
 </body>
 </html>
+
